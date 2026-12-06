@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>G12 HKDSE Physics 错题精讲与扫盲通关指南 · Sunny Wu</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --primary-dark: #1d4ed8;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --success: #059669;
+    --success-soft: #ecfdf5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --radius: 16px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* Math typography (100% offline, crisp) */
+  .math {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-style: italic;
+    font-size: 1.05em;
+  }
+  .math-rm {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-style: normal;
+  }
+  .formula-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 6px 14px;
+    margin: 4px 2px;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 1.06em;
+    color: #0f172a;
+    flex-wrap: wrap;
+  }
+  .formula-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 1.12em;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    line-height: 1.15;
+    font-size: 0.94em;
+  }
+  .frac > span:first-child {
+    border-bottom: 1.5px solid currentColor;
+    padding: 0 4px 2px;
+  }
+  .frac > span:last-child {
+    padding: 2px 4px 0;
+  }
+  .vec {
+    position: relative;
+    display: inline-block;
+    font-weight: 600;
+  }
+  .vec::after {
+    content: "→";
+    position: absolute;
+    top: -0.58em;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.65em;
+    font-style: normal;
+  }
+
+  /* Header */
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+    color: #fff;
+    padding: 32px 24px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.22), transparent 45%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .badge-school {
+    display: inline-block;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .hero p.subtitle {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 14.5px;
+    max-width: 700px;
+  }
+  .progress-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 14px;
+    padding: 12px 18px;
+    min-width: 240px;
+    backdrop-filter: blur(8px);
+  }
+  .progress-pill .lbl {
+    font-size: 12px;
+    color: #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .progress-bar-bg {
+    height: 8px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: #34d399;
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  /* Navigation */
+  nav.top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { background: var(--surface-2); color: var(--primary); }
+  .nav-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+  }
+  .nav-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .toggle-quiz-btn {
+    border: 1.5px solid var(--purple);
+    background: var(--purple-soft);
+    color: var(--purple);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .toggle-quiz-btn.on {
+    background: var(--purple);
+    color: #fff;
+  }
+
+  /* Layout */
+  main {
+    max-width: 1200px;
+    margin: 24px auto 60px;
+    padding: 0 16px;
+  }
+  .section-panel { display: none; animation: fadeIn 0.25s ease; }
+  .section-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Grids */
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 22px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 22px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  .stat-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card .kicker { font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .stat-card .big-num { font-size: 32px; font-weight: 800; margin: 4px 0; line-height: 1.15; }
+  .stat-card .sub { font-size: 13px; color: var(--ink-2); }
+  .text-danger { color: var(--danger); }
+  .text-success { color: var(--success); }
+  .text-warn { color: var(--warn); }
+  .text-primary { color: var(--primary); }
+
+  .sec-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sec-desc {
+    color: var(--muted);
+    margin: -8px 0 18px;
+    font-size: 14px;
+  }
+
+  /* Topic mastery bars */
+  .topic-row { margin-bottom: 13px; }
+  .topic-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .bar-track {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-val {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+
+  /* Blind spot diagnosis cards */
+  .diag-card {
+    border-left: 5px solid var(--danger);
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 18px;
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .diag-card.warn { border-left-color: var(--warn); }
+  .diag-card.purple { border-left-color: var(--purple); }
+  .diag-card h4 { margin: 0 0 6px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .diag-card p { margin: 0 0 8px; font-size: 13.8px; color: var(--ink-2); }
+  .q-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .q-chip {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid #fecaca;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .q-chip:hover { background: var(--danger); color: #fff; }
+
+  /* Crash course (扫盲专区) */
+  .crash-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .crash-card h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary-soft);
+    padding-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mantra {
+    background: linear-gradient(90deg, #fef3c7, #fffbeb);
+    border: 1px solid #fcd34d;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 700;
+    color: #92400e;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 13.8px;
+  }
+  .compare-table th, .compare-table td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .compare-table th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .compare-table tr:nth-child(even) td { background: #fafcff; }
+
+  /* Filter bar */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 18px;
+    background: var(--surface);
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  /* Question cards */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .q-card.mastered {
+    border-color: #6ee7b7;
+  }
+  .q-header {
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .q-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    background: var(--ink);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .q-tag {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+  }
+  .ans-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ans-wrong {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid #fecaca;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .ans-right {
+    background: var(--success-soft);
+    color: var(--success);
+    border: 1px solid #a7f3d0;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .master-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .master-btn.done {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+
+  .q-body { padding: 18px 22px; }
+  .q-prompt {
+    background: #fcfdff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .q-prompt .en { font-size: 14.5px; color: var(--ink); font-weight: 500; margin-bottom: 6px; }
+  .q-prompt .zh { font-size: 13.5px; color: var(--muted); border-top: 1px dashed #e2e8f0; padding-top: 6px; }
+  .q-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .q-opt {
+    padding: 7px 11px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.5px;
+  }
+  .q-opt.is-correct { background: #ecfdf5; border-color: #6ee7b7; font-weight: 700; color: #065f46; }
+  .q-opt.is-student-wrong { background: #fef2f2; border-color: #fca5a5; color: #991b1b; text-decoration: line-through; }
+
+  .svg-stage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+    overflow-x: auto;
+  }
+  .svg-stage svg { max-width: 100%; height: auto; }
+
+  /* Explanation sections (can be masked in Quiz Mode) */
+  .explain-wrap { transition: all 0.25s; }
+  body.quiz-mode .explain-wrap:not(.revealed) {
+    display: none;
+  }
+  body.quiz-mode .q-opt.is-correct:not(.revealed-opt),
+  body.quiz-mode .ans-right:not(.revealed-opt) {
+    filter: blur(6px);
+    user-select: none;
+  }
+  .reveal-bar {
+    display: none;
+    margin: 10px 0 4px;
+  }
+  body.quiz-mode .reveal-bar { display: block; }
+  .reveal-btn {
+    width: 100%;
+    padding: 10px;
+    border: 1.5px dashed var(--purple);
+    background: var(--purple-soft);
+    color: var(--purple);
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .box-mistake {
+    background: var(--danger-soft);
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .box-mistake strong { color: #b91c1c; }
+  .box-solve {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .box-solve strong.hdr { color: #047857; display: block; margin-bottom: 6px; font-size: 14.5px; }
+  .box-tip {
+    background: var(--warn-soft);
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 11px 15px;
+    font-size: 13.8px;
+    color: #78350f;
+  }
+
+  /* Full answer matrix */
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 8px;
+  }
+  .matrix-cell {
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .matrix-cell.ok { background: #ecfdf5; border-color: #a7f3d0; }
+  .matrix-cell.err { background: #fef2f2; border-color: #fecaca; cursor: pointer; }
+  .matrix-cell.err:hover { transform: translateY(-2px); box-shadow: 0 3px 10px rgba(220,38,38,0.15); }
+  .matrix-cell.bonus { background: #eff6ff; border-color: #93c5fd; }
+  .matrix-cell .top { display: flex; justify-content: space-between; font-weight: 800; }
+
+  /* Structured Question Comparison */
+  .subq-block {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 18px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .subq-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .score-pill {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  .score-0 { background: var(--danger-soft); color: var(--danger); }
+  .score-half { background: var(--warn-soft); color: var(--warn); }
+  .score-full { background: var(--success-soft); color: var(--success); }
+
+  /* Full English Model Answer (HKDSE Marking Scheme Style) */
+  .en-model-box {
+    background: #f8faff;
+    border: 2px solid #93c5fd;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: #0f172a;
+  }
+  .en-model-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .en-model-hdr h4 {
+    margin: 0;
+    font-size: 15.5px;
+    color: #1e3a8a;
+  }
+  .en-model-badge {
+    background: #1d4ed8;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  .en-model-item {
+    padding: 9px 0;
+    border-bottom: 1px dashed #cbd5e1;
+    line-height: 1.75;
+  }
+  .en-model-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .mk {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: 800;
+    font-size: 11.5px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* Mini interactive quiz inside crash course */
+  .mini-check {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13.5px;
+  }
+  .mini-check button {
+    margin-top: 6px;
+    margin-right: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #94a3b8;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12.5px;
+  }
+  .mini-check button:hover { background: var(--primary-soft); border-color: var(--primary); }
+  .mini-feedback { margin-top: 6px; font-weight: 700; font-size: 13px; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 640px) {
+    .q-header, .q-body { padding: 14px; }
+    .hero { padding: 22px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <span class="badge-school">深圳香港培僑書院龍華信義學校 · 26-27 Practice Exam G12 Physics (HKDSE)</span>
+        <h1>物理错题精讲与核心知识扫盲指南</h1>
+        <p class="subtitle">
+          考生：<strong>Sunny Wu (12H3 · No.13)</strong> ｜ 覆盖 <strong>Paper 1A 全部 17 道错题</strong> + <strong>Paper 2 选修 B（原子世界）&amp; 选修 C（能源）全部错题与大题</strong>，精准定位 4 大核心盲区，逐题拆解到彻底听懂。
+        </p>
+      </div>
+      <div class="progress-pill">
+        <div class="lbl">
+          <span>错题通关进度</span>
+          <strong id="progressText">0 / 26 已掌握</strong>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div style="font-size:11.5px;color:#cbd5e1;margin-top:6px;">
+          点击每道题右上角「标记已懂」自动保存进度
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-tabs">
+      <button class="nav-btn active" data-tab="overview">1. 学情诊断</button>
+      <button class="nav-btn" data-tab="crash">2. 急救扫盲库</button>
+      <button class="nav-btn" data-tab="paper1a">3. Paper 1A 错题 (17题)</button>
+      <button class="nav-btn" data-tab="paper2">4. Paper 2 选修错题 &amp; 大题</button>
+      <button class="nav-btn" data-tab="matrix">5. 全卷答题卡复盘</button>
+    </div>
+    <div class="nav-actions">
+      <button class="toggle-quiz-btn" id="quizModeBtn" title="隐藏正确答案和解析，自己重做一遍">
+        🧠 遮罩重做模式：关
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- ==================== TAB 1: OVERVIEW & DIAGNOSIS ==================== -->
+  <section id="tab-overview" class="section-panel active">
+    <div class="grid-4">
+      <div class="card stat-card">
+        <div class="kicker">Paper 1A 选择题</div>
+        <div class="big-num text-warn">16 / 33</div>
+        <div class="sub">正确率 <strong>48.5%</strong>（原 15 分，Q20 改判 C 后 <strong>+1 分</strong>；错 17 题含 1 题空题）</div>
+      </div>
+      <div class="card stat-card">
+        <div class="kicker">Paper 2 选修 B · 原子世界</div>
+        <div class="big-num text-danger">MC 3/8 · 大题 3/10</div>
+        <div class="sub">合计 <strong>6 / 18 (33.3%)</strong>，光电效应大题因把 λ 直接当 f 代入痛失 6 分</div>
+      </div>
+      <div class="card stat-card">
+        <div class="kicker">Paper 2 选修 C · 能源使用</div>
+        <div class="big-num text-primary">MC 6/8 · 大题 6/10</div>
+        <div class="sub">合计 <strong>12 / 18 (66.7%)</strong>，计算底子好，仅漏了方向符号与电路开关</div>
+      </div>
+      <div class="card stat-card">
+        <div class="kicker">最大提分空间</div>
+        <div class="big-num text-success">+20 分起</div>
+        <div class="sub"><strong>热学 100%、静力学 100%</strong> 证明你有理科底子！补齐 4 个盲区立刻质变</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 class="sec-title">📊 各知识板块得分雷达</h2>
+        <p class="sec-desc">一眼看出：你不是“物理全不会”，而是分数高度集中在少数几个重灾区丢掉的！</p>
+        <div id="topicBars"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">🩺 Sunny 的 4 大核心盲区诊断</h2>
+        <p class="sec-desc">结合你的答题卡与卷面草稿笔迹，精准定位根因（点击题号直接跳去精讲）：</p>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="diag-card">
+            <h4><span>🚨 盲区一：力学与运动基础全军覆没</span><span class="score-pill score-0">0 / 8 (0%)</span></h4>
+            <p>草稿暴露了典型硬伤：光滑斜面直接代 <strong>a = 9.81</strong>（Q5）、矢量减法画成加法（Q7）、向心加速度漏了平方写成 <strong>v/r</strong>（Q13）、万有引力公式空题（Q14）、以为张力一定做功（Q12）。</p>
+            <div class="q-chips">
+              <a class="q-chip" onclick="jumpToQ('q4')">Q4</a>
+              <a class="q-chip" onclick="jumpToQ('q5')">Q5</a>
+              <a class="q-chip" onclick="jumpToQ('q6')">Q6</a>
+              <a class="q-chip" onclick="jumpToQ('q7')">Q7</a>
+              <a class="q-chip" onclick="jumpToQ('q8')">Q8</a>
+              <a class="q-chip" onclick="jumpToQ('q12')">Q12</a>
+              <a class="q-chip" onclick="jumpToQ('q13')">Q13</a>
+              <a class="q-chip" onclick="jumpToQ('q14')">Q14</a>
+            </div>
+          </div>
+
+          <div class="diag-card">
+            <h4><span>🚨 盲区二：电磁学“反直觉”概念混淆</span><span class="score-pill score-0">错 5 题</span></h4>
+            <p>把“同向电流相吸”跟“同种电荷相斥”搞反（Q28）；分不清匀强磁场里“有感生电压 ≠ 有感生电流”（Q29）；忽略非理想电流表有内阻（Q25）；静电场零点没判断力方向（Q23）。</p>
+            <div class="q-chips">
+              <a class="q-chip" onclick="jumpToQ('q23')">Q23</a>
+              <a class="q-chip" onclick="jumpToQ('q25')">Q25</a>
+              <a class="q-chip" onclick="jumpToQ('q26')">Q26</a>
+              <a class="q-chip" onclick="jumpToQ('q28')">Q28</a>
+              <a class="q-chip" onclick="jumpToQ('q29')">Q29</a>
+            </div>
+          </div>
+
+          <div class="diag-card purple">
+            <h4><span>🚨 盲区三：微观/原子/核物理公式与定义硬伤</span><span class="score-pill score-0">丢分极惨</span></h4>
+            <p>① 把“第 k 激发态”当成 <strong>n = k</strong>（实际是 <strong>n = k + 1</strong>），连错 2.3 和 2.5 两题！② 光电效应大题把<strong>波长 λ 直接代进频率 f</strong>（写成 h×600×10⁻⁹），且混淆单光子能量与总光强，导致 Q.2 整题崩盘！③ 核裂变与同位素基础定义不清（Q32、Q33）。</p>
+            <div class="q-chips">
+              <a class="q-chip" onclick="jumpToQ('q32')">Q32</a>
+              <a class="q-chip" onclick="jumpToQ('q33')">Q33</a>
+              <a class="q-chip" onclick="jumpToQ('p2-21')">2.1</a>
+              <a class="q-chip" onclick="jumpToQ('p2-22')">2.2</a>
+              <a class="q-chip" onclick="jumpToQ('p2-23')">2.3</a>
+              <a class="q-chip" onclick="jumpToQ('p2-25')">2.5</a>
+              <a class="q-chip" onclick="jumpToQ('p2-26')">2.6</a>
+              <a class="q-chip" onclick="jumpToQ('p2-q2')">Q.2大题</a>
+            </div>
+          </div>
+
+          <div class="diag-card warn">
+            <h4><span>⚠️ 盲区四：审题陷阱、方向符号与单位换算</span><span class="score-pill score-half">白送分丢掉</span></h4>
+            <p>① Q.2(a) 把 <strong>mW（10⁻³）写成 10⁹</strong>；② Q.3(a)(iii) 冬天室内比室外热，导热<strong>向外</strong>、太阳辐射<strong>向内</strong>，两者必须<strong>相减</strong>而不是相加！③ Q26 卷面上都把 (3) 打了 ×，涂卡却涂了 C！④ Q17 CRO 没看出相邻波峰高度不同。</p>
+            <div class="q-chips">
+              <a class="q-chip" onclick="jumpToQ('q15')">Q15</a>
+              <a class="q-chip" onclick="jumpToQ('q17')">Q17</a>
+              <a class="q-chip" onclick="jumpToQ('p2-37')">3.7</a>
+              <a class="q-chip" onclick="jumpToQ('p2-38')">3.8</a>
+              <a class="q-chip" onclick="jumpToQ('p2-q3')">Q.3大题</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg,#eff6ff,#f0fdf4);border-color:#bfdbfe;">
+      <h2 class="sec-title" style="color:#1e40af;">🗺️ 推荐你的 3 步高效提分学习路径</h2>
+      <div class="grid-4" style="margin-bottom:0;">
+        <div><strong>第一步（15分钟）</strong><br><span style="font-size:13.5px;color:#334155;">先去 <strong>「2. 急救扫盲库」</strong>，把 4 大盲区的核心公式、口诀和单位表过一遍，做完里面的随堂小测。</span></div>
+        <div><strong>第二步（40分钟）</strong><br><span style="font-size:13.5px;color:#334155;">按模块刷 <strong>「3. Paper 1A 错题」</strong>（先攻克力学 8 题，再攻电磁 5 题），每彻底懂一题就点「标记已懂」。</span></div>
+        <div><strong>第三步（30分钟）</strong><br><span style="font-size:13.5px;color:#334155;">攻克 <strong>「4. Paper 2 选修」</strong>，重点手写重算一遍 Q.2 光电效应和 Q.3(a)(iii) 建筑净传热。</span></div>
+        <div><strong>第四步（考前验收）</strong><br><span style="font-size:13.5px;color:#334155;">打开顶部 <strong>「🧠 遮罩重做模式」</strong>，不看答案把 26 道错题重新做一遍，全对即通关！</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: CRASH COURSE (扫盲库) ==================== -->
+  <section id="tab-crash" class="section-panel">
+    <h2 class="sec-title">🚑 零基础急救扫盲知识库（专治本次试卷全部盲区）</h2>
+    <p class="sec-desc">不用翻厚厚课本！这里把你本次丢分涉及的每一个底层概念，用大白话 + 图解 + 口诀全部讲透。</p>
+
+    <!-- Crash 1: Units & Prefixes -->
+    <div class="crash-card">
+      <h3><span>① SI 单位前缀与量纲换算（专治 Q6、Q14、Q.2(a)）</span><span class="q-tag">基础保命</span></h3>
+      <p>你在 Q.2(a) 把 <code>10 mW</code> 写成了 <code>10 × 10⁹</code>，把面积 <code>20 mm²</code> 也差点算晕。记住下面这张物理考试<strong>必背前缀表</strong>：</p>
+      <table class="compare-table">
+        <thead><tr><th>符号</th><th>中文 / 英文</th><th>10 的次方</th><th>常见考题例子</th></tr></thead>
+        <tbody>
+          <tr><td><strong>G</strong></td><td>吉 (giga)</td><td>10⁹</td><td>1 GHz = 10⁹ Hz</td></tr>
+          <tr><td><strong>M</strong></td><td>兆 (mega)</td><td>10⁶</td><td>1 MW = 10⁶ W，1 MeV = 10⁶ eV</td></tr>
+          <tr><td><strong>k</strong></td><td>千 (kilo)</td><td>10³</td><td>400 000 km = 4 × 10⁵ × 10³ m = <strong>4 × 10⁸ m</strong>（Q14）</td></tr>
+          <tr><td><strong>c</strong></td><td>厘 (centi)</td><td>10⁻²</td><td>30 cm = 0.30 m；<strong>1 cm² = (10⁻² m)² = 10⁻⁴ m²</strong></td></tr>
+          <tr><td><strong>m</strong></td><td>毫 (milli)</td><td><strong>10⁻³</strong></td><td>10 mW = <strong>10 × 10⁻³ W</strong>；<strong>1 mm² = (10⁻³ m)² = 10⁻⁶ m²</strong>（Q.2）</td></tr>
+          <tr><td><strong>μ</strong></td><td>微 (micro)</td><td>10⁻⁶</td><td>1 μm = 10⁻⁶ m</td></tr>
+          <tr><td><strong>n</strong></td><td>纳 (nano)</td><td>10⁻⁹</td><td>600 nm = <strong>600 × 10⁻⁹ m</strong> = 6.0 × 10⁻⁷ m（Q.2）</td></tr>
+        </tbody>
+      </table>
+      <div class="mantra">💡 面积/体积换算铁律：长度换算系数要跟着平方/立方！1 mm = 10⁻³ m ⇒ 1 mm² = (10⁻³)² m² = 10⁻⁶ m²！</div>
+      <p><strong>量纲推导法（Q6 必杀）：</strong>遇到 <code>N s² m⁻¹</code> 这类陌生单位，把 <strong>1 N = 1 kg m s⁻²</strong> 代进去约分，一秒现原形！<br>
+      <span class="formula-box">N · s² · m⁻¹ = (kg · m · s⁻²) · s² · m⁻¹ = <strong>kg（质量 Mass）</strong></span></p>
+    </div>
+
+    <!-- Crash 2: Mechanics -->
+    <div class="crash-card">
+      <h3><span>② 力学与运动学 5 大必杀模型（专治 Q4, Q5, Q7, Q8, Q12, Q13, Q14）</span><span class="q-tag">重灾区 0/8 → 8/8</span></h3>
+      <table class="compare-table">
+        <thead><tr><th style="width:22%">核心模型</th><th style="width:42%">正确物理规律 &amp; 公式</th><th style="width:36%">你这次踩的坑 ❌</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 矢量减法</strong><br>(Q7)</td>
+            <td><span class="vec">X</span> − <span class="vec">Y</span> = <span class="vec">X</span> + (−<span class="vec">Y</span>)。<br>先把 <span class="vec">Y</span> <strong>箭头掉转 180°</strong>，再做平行四边形/首尾相接！</td>
+            <td>直接把 <span class="vec">X</span> 和 <span class="vec">Y</span> 拼起来算成了 <span class="vec">X</span> + <span class="vec">Y</span>，方向上下搞反！</td>
+          </tr>
+          <tr>
+            <td><strong>2. 光滑斜面 &amp; 匀减速</strong><br>(Q5)</td>
+            <td>斜面加速度 <span class="math">a</span> = <span class="math">g</span> sin<span class="math">θ</span>（不是 <span class="math">g</span>！）。<br><strong>匀减速到静止，倒着看就是初速为 0 的匀加速</strong>：前半段时间走 <strong>3/4</strong> 路程，后半段时间走 <strong>1/4</strong> 路程！</td>
+            <td>草稿乱写 <code>a = 9.81</code>；还以为一半时间就走一半路程（3÷2 = 1.5 m）。</td>
+          </tr>
+          <tr>
+            <td><strong>3. F-t 图转 v-t 图</strong><br>(Q8)</td>
+            <td><span class="math">F</span> = <span class="math">ma</span>，而 <span class="math">a</span> 是 <strong><span class="math">v</span>-<span class="math">t</span> 图的斜率（陡峭程度）</strong>！<br>制动力越来越大 ⇒ 斜率越来越陡（向下弯的弧线）。</td>
+            <td>以为 <span class="math">F</span>-<span class="math">t</span> 是直线，<span class="math">v</span>-<span class="math">t</span> 也是直线（直线斜率恒定 = 恒力！）。</td>
+          </tr>
+          <tr>
+            <td><strong>4. 功的垂直零功</strong><br>(Q12)</td>
+            <td><span class="math">W</span> = <span class="math">Fs</span> cos<span class="math">θ</span>。<br>单摆摆动时，绳子张力永远指向圆心，与切线运动方向<strong>垂直（90°）</strong> ⇒ <strong>张力做功恒为 0</strong>！</td>
+            <td>觉得绳子拉着小球一起动，张力肯定做了功。</td>
+          </tr>
+          <tr>
+            <td><strong>5. 圆周与万有引力</strong><br>(Q4, Q13, Q14)</td>
+            <td>向心力永远指向<strong>圆心</strong>（左转则摩擦力向左）。<br>向心加速度：<span class="formula-box">a = <span class="frac"><span>v²</span><span>r</span></span> = ω²r = <span class="frac"><span>4π²r</span><span>T²</span></span></span><br>天体轨道速度：<span class="formula-box"><span class="frac"><span>GMm</span><span>r²</span></span> = <span class="frac"><span>mv²</span><span>r</span></span> ⇒ v = √(<span class="frac"><span>GM</span><span>r</span></span>)</span></td>
+            <td>Q13 漏了平方写成 <code>v/r</code>；Q14 忘记万有引力公式直接空题。</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="mini-check">
+        <strong>⚡ 随堂 10 秒快测：</strong>一个物体从静止出发做匀加速直线运动，4 秒内走了 16 米。请问前 2 秒走了多少米？
+        <div>
+          <button onclick="checkMini(this, false, '不对哦！前一半时间速度还很慢，位移与时间平方成正比：s ∝ t²，前一半时间只走 1/4 = 4 m！')">A. 8 m</button>
+          <button onclick="checkMini(this, true, '✅ 完全正确！初速为 0 时 s ∝ t²，前一半时间走 1/4，后一半时间走 3/4。反过来匀减速到 0（如 Q5），就是前半段走 3/4！')">B. 4 m</button>
+          <button onclick="checkMini(this, false, '再想想：1/4 × 16 = 4 m 哦！')">C. 12 m</button>
+        </div>
+        <div class="mini-feedback"></div>
+      </div>
+    </div>
+
+    <!-- Crash 3: E&M -->
+    <div class="crash-card">
+      <h3><span>③ 电磁学 4 大“反直觉”法则（专治 Q23, Q25, Q26, Q28, Q29）</span><span class="q-tag">一背就会</span></h3>
+      <div class="grid-2" style="margin-bottom:0;">
+        <div style="background:#f8fafc;padding:14px;border-radius:12px;border:1px solid var(--border);">
+          <strong>1. 静电场零点口诀（Q23）</strong>
+          <div class="mantra" style="margin:8px 0;">同号在中间，异号在两边；永远靠近“电量小”的那一边！</div>
+          <p style="font-size:13.5px;margin:0;">原因：两点电荷之间，<strong>异号电荷</strong>（一正一负）对试探电荷一个推、一个拉，方向<strong>相同</strong>，永远抵消不了！只有放在外侧，两力方向才相反；为了抵消大电荷，必须离小电荷更近。</p>
+        </div>
+        <div style="background:#f8fafc;padding:14px;border-radius:12px;border:1px solid var(--border);">
+          <strong>2. 平行电流 vs 电荷（Q28）</strong>
+          <div class="mantra" style="margin:8px 0;">电荷：同性相斥，异性相吸。<br>电流：同向相吸，反向相斥！（刚好相反！）</div>
+          <p style="font-size:13.5px;margin:0;">而且两导线受力永远是<strong>牛顿第三定律作用力与反作用力</strong>，不管两根导线电流大小是否相等，受力大小一定相等！两条电流同时反向后，依然同向，依然相吸。</p>
+        </div>
+        <div style="background:#f8fafc;padding:14px;border-radius:12px;border:1px solid var(--border);">
+          <strong>3. 非理想电表（Q25） &amp; 家用电器（Q26）</strong>
+          <p style="font-size:13.5px;margin:8px 0 0;">• <strong>非理想电流表</strong>：自身有内阻 <span class="math">R</span><sub>A</sub> &gt; 0。串联接入电路后，总电阻变大 ⇒ 电路电流变小（<span class="math">I</span><sub>A</sub> = <span class="math">I</span><sub>R</sub> &lt; <span class="math">I</span><sub>0</sub>）。<br>
+          • <strong>家用电暖炉调档</strong>：市电电压恒为 <strong>220 V</strong>！由 <span class="math">P</span> = <span class="math">V</span>²/<span class="math">R</span>，高档（大功率）= 小电阻，低档（小功率）= 大电阻。</p>
+        </div>
+        <div style="background:#f8fafc;padding:14px;border-radius:12px;border:1px solid var(--border);">
+          <strong>4. 匀强磁场里的“有电压 ≠ 有电流”（Q29）</strong>
+          <div class="mantra" style="margin:8px 0;">金属板完全在匀强磁场中下落：<br>磁通量变化 ΔΦ = 0 ⇒ 无感生电流 ⇒ 无磁阻力 ⇒ 自由落体 a = g！</div>
+          <p style="font-size:13.5px;margin:0;">但金属板内的自由电子受洛伦兹力向一侧聚集，所以左右两侧之间<strong>依然有感生电压（动生电动势 ε = Blv）</strong>！</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Crash 4: Atomic & Nuclear -->
+    <div class="crash-card">
+      <h3><span>④ 原子物理与核物理“血泪防坑表”（专治 Q32, Q33, 2.1–2.6, Q.2 大题）</span><span class="q-tag">直击 +15 分</span></h3>
+      <p><strong>坑 1：激发态序号永远要 +1！（直接连错 2.3 和 2.5 两题！）</strong></p>
+      <table class="compare-table">
+        <thead><tr><th>英文表述</th><th>中文名称</th><th>主量子数 <em>n</em></th><th>轨道半径 <em>r</em><sub>n</sub> ∝ <em>n</em>²</th><th>氢原子能级 <em>E</em><sub>n</sub> = −13.6 / <em>n</em>² (eV)</th></tr></thead>
+        <tbody>
+          <tr><td>Ground state</td><td>基态</td><td><strong>n = 1</strong></td><td>1 r₁</td><td>−13.60 eV</td></tr>
+          <tr><td><strong>1st</strong> excited state</td><td>第一激发态</td><td><strong>n = 2</strong></td><td>4 r₁</td><td>−3.40 eV</td></tr>
+          <tr><td><strong>2nd</strong> excited state</td><td>第二激发态</td><td><strong>n = 3</strong></td><td>9 r₁</td><td>−1.51 eV</td></tr>
+          <tr><td><strong>3rd</strong> excited state</td><td>第三激发态</td><td><strong>n = 4</strong></td><td>16 r₁</td><td>−0.85 eV</td></tr>
+          <tr><td><strong>4th</strong> excited state</td><td>第四激发态</td><td><strong>n = 5</strong></td><td>25 r₁</td><td>−0.544 eV</td></tr>
+          <tr><td><strong>6th</strong> excited state</td><td>第六激发态</td><td><strong>n = 7</strong></td><td>49 r₁</td><td>−0.278 eV</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:14px;"><strong>坑 2：光电效应 4 大核心公式（绝对不要把 λ 直接当成 f 代入！）</strong></p>
+      <div class="formula-block">
+        ① 单光子能量：E = h f = <span class="frac"><span>h c</span><span>λ</span></span>
+        &nbsp;｜&nbsp;
+        ② 总光功率：P = I · A = N · E<sub>photon</sub>
+        &nbsp;｜&nbsp;
+        ③ 爱因斯坦方程：e V<sub>s</sub> = K<sub>max</sub> = <span class="frac"><span>h c</span><span>λ</span></span> − φ
+        &nbsp;｜&nbsp;
+        ④ 德布罗意波长：λ = <span class="frac"><span>h</span><span>p</span></span> = <span class="frac"><span>h</span><span>√(2 m E<sub>k</sub>)</span></span>
+      </div>
+      <div class="mantra">🚨 切记：题目给的是 600 nm，那是波长 λ，不是频率 f！用能量公式必须用 hc/λ，绝对不能写 h × (600×10⁻⁹)！</div>
+
+      <p><strong>坑 3：核衰变与核裂变（Q32, Q33）</strong></p>
+      <ul style="margin:6px 0;padding-left:20px;font-size:14px;">
+        <li><strong>同位素 (Isotopes)</strong>：质子数（原子序数 <span class="math">Z</span>）<strong>相同</strong>，中子数/质量数（<span class="math">A</span>）<strong>不同</strong>！</li>
+        <li><strong>α 衰变</strong>（放出 ⁴₂He）：<span class="math">Z</span> 减 2，<span class="math">A</span> 减 4；<strong>β 衰变</strong>（放出 ⁰₋₁e）：<span class="math">Z</span> 加 1，<span class="math">A</span> 不变。因此“经过 3 次衰变回到同位素”必然是 <strong>1 次 α + 2 次 β</strong>（−2+1+1 = 0）。</li>
+        <li><strong>核裂变 (Nuclear Fission)</strong>：通常是<strong>慢中子 (slow neutron)</strong> 轰击 <strong>铀-235 (²³⁵U)</strong>（不是质子，也不是 ²³⁸U！），分裂成更轻的原子核（lighter nuclei）并释放能量与更多中子。</li>
+      </ul>
+    </div>
+
+    <!-- Crash 5: Energy -->
+    <div class="crash-card">
+      <h3><span>⑤ 建筑热传导与能源使用（专治 3.7, 3.8, Q.3 大题）</span><span class="q-tag">稳拿高分</span></h3>
+      <ul style="margin:6px 0;padding-left:20px;font-size:14px;">
+        <li><strong>净热传导方向判断（Q.3(a)(iii)）</strong>：
+          <br>• <strong>夏天</strong>（室外热、室内冷）：热传导<strong>向内</strong> + 太阳辐射<strong>向内</strong> ⇒ <strong>相加</strong>！
+          <br>• <strong>冬天</strong>（室内热、室外冷）：热传导<strong>向外</strong>（散热），太阳辐射<strong>向内</strong>（吸热）⇒ 方向相反，必须<strong>相减</strong>！</li>
+        <li><strong>OTTV（总热传递值）</strong>：<span class="formula-box">OTTV = <span class="frac"><span>年平均得热率 P<sub>avg</sub></span><span>建筑外围总面积 A<sub>envelope</sub></span></span></span> 注意外围面积只算 <strong>4 面墙 + 屋顶</strong>，<strong>不算地板</strong>！</li>
+        <li><strong>斜放太阳能板有效接收面积（3.8）</strong>：阳光垂直地面照射，面板与地面成夹角 <span class="math">θ</span> 时，垂直于阳光的投影面积为 <strong><span class="math">A</span> cos<span class="math">θ</span></strong>！再乘以效率 <span class="math">η</span> 才是实际输出电功率。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: PAPER 1A WRONG QUESTIONS ==================== -->
+  <section id="tab-paper1a" class="section-panel">
+    <h2 class="sec-title">🎯 Paper 1A 全部 17 道错题逐题精讲</h2>
+    <p class="sec-desc">每道题均包含：原题英汉对照 + 可视化物理图解 + 你的草稿错因剖析 + 零基础步步推导。注：Q20 原判 B 后老师已更正为 C，你做对了（+1分）！</p>
+
+    <div class="filter-bar" id="p1Filters">
+      <strong style="font-size:13px;color:var(--muted);">按模块筛选：</strong>
+      <button class="filter-btn active" data-filter="all">全部错题 (17)</button>
+      <button class="filter-btn" data-filter="mechanics">力学与运动 (8)</button>
+      <button class="filter-btn" data-filter="waves">光学与波动 (2)</button>
+      <button class="filter-btn" data-filter="em">电磁学 (5)</button>
+      <button class="filter-btn" data-filter="nuclear">放射与核物理 (2)</button>
+      <button class="filter-btn" data-filter="unmastered" style="margin-left:auto;border-color:#fca5a5;color:var(--danger);">仅看未掌握</button>
+    </div>
+
+    <div id="paper1aContainer"></div>
+  </section>
+
+  <!-- ==================== TAB 4: PAPER 2 ELECTIVES ==================== -->
+  <section id="tab-paper2" class="section-panel">
+    <h2 class="sec-title">🔬 Paper 2 选修卷错题与大题全精讲</h2>
+    <p class="sec-desc">覆盖 Section B（原子世界：5 道错选 MC + Q.2 光电效应大题）与 Section C（能源使用：2 道错选 MC + Q.3 建筑热传大题）。</p>
+
+    <h3 style="margin:18px 0 12px;color:var(--purple);">📘 Section B：Atomic World 原子世界 — 选择题错题 (5题)</h3>
+    <div id="paper2SecBContainer"></div>
+
+    <h3 style="margin:26px 0 12px;color:var(--purple);">📝 Section B：Q.2 Structured Question 光电效应大题（你的得分：3 / 10）</h3>
+    <div id="p2-q2" class="q-card" data-qid="p2-q2">
+      <div class="q-header">
+        <div class="q-title-wrap">
+          <span class="q-num">Paper 2 · Q.2 大题</span>
+          <span class="q-tag">光电效应核心计算</span>
+        </div>
+        <div class="ans-badges">
+          <span class="ans-wrong">原卷得分：3 / 10</span>
+          <span class="ans-right">目标：10 / 10</span>
+          <button class="master-btn" onclick="toggleMaster('p2-q2')">☐ 标记已懂</button>
+        </div>
+      </div>
+      <div class="q-body">
+        <div class="q-prompt">
+          <div class="en"><strong>(a)</strong> A photocell is illuminated perpendicularly by monochromatic <strong>orange light</strong> of wavelength <strong>600 nm</strong> and intensity <strong>10 mW m⁻²</strong> on an even photosensitive surface area of <strong>20 mm²</strong>.<br>
+          <strong>(b)</strong> Repeated with monochromatic <strong>blue light</strong> of wavelength <strong>480 nm</strong> of the <strong>same intensity</strong>. From the I–V graph, orange light has stopping potential −1.3 V; blue light has stopping potential X and saturation current 0.4 A.</div>
+          <div class="zh">中文摘要：波长 600 nm、光强 10 mW m⁻² 的橙光垂直照在面积 20 mm² 的光敏面上；再换用同光强、波长 480 nm 的蓝光重复实验。由 I-V 图知橙光遏止电压为 −1.3 V，蓝光遏止电压为 X、饱和电流为 0.4 A。</div>
+        </div>
+
+        <div class="svg-stage">
+          <svg viewBox="0 0 460 210" width="460" height="210">
+            <defs>
+              <marker id="arrBlk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+            </defs>
+            <!-- Axes -->
+            <line x1="40" y1="165" x2="430" y2="165" stroke="#334155" stroke-width="2" marker-end="url(#arrBlk)"/>
+            <line x1="210" y1="185" x2="210" y2="18" stroke="#334155" stroke-width="2" marker-end="url(#arrBlk)"/>
+            <text x="415" y="185" font-size="13" font-weight="bold" fill="#334155">V / V</text>
+            <text x="218" y="25" font-size="13" font-weight="bold" fill="#334155">I / A</text>
+            <!-- Orange curve: starts at -1.3 (x=140), saturates at Y=0.5 (y=55) -->
+            <path d="M 140 165 Q 175 155, 195 100 T 225 55 L 390 55" fill="none" stroke="#ea580c" stroke-width="3"/>
+            <text x="345" y="48" font-size="13" font-weight="bold" fill="#ea580c">Orange (600 nm)</text>
+            <text x="195" y="60" font-size="13" font-weight="bold" fill="#ea580c" text-anchor="end">Y = 0.5</text>
+            <!-- Blue curve: starts at X=-1.82 (x=95), saturates at 0.4 (y=85) -->
+            <path d="M 95 165 Q 145 155, 185 112 T 225 85 L 390 85" fill="none" stroke="#2563eb" stroke-width="3"/>
+            <text x="345" y="102" font-size="13" font-weight="bold" fill="#2563eb">Blue (480 nm)</text>
+            <text x="195" y="90" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="end">0.4</text>
+            <!-- Intercepts -->
+            <circle cx="140" cy="165" r="4" fill="#ea580c"/>
+            <text x="140" y="185" font-size="12.5" font-weight="bold" fill="#ea580c" text-anchor="middle">-1.3 V</text>
+            <circle cx="95" cy="165" r="4" fill="#2563eb"/>
+            <text x="95" y="185" font-size="12.5" font-weight="bold" fill="#2563eb" text-anchor="middle">X = -1.82 V</text>
+            <text x="200" y="182" font-size="12" fill="#64748b" text-anchor="end">0</text>
+          </svg>
+        </div>
+
+        <div class="reveal-bar"><button class="reveal-btn" onclick="revealCard(this)">👁️ 显示 Q.2 大题全部逐问精讲</button></div>
+        <div class="explain-wrap">
+          <div class="subq-block">
+            <div class="subq-head"><strong>(a)(i) 计算每个橙光光子的能量（单位：eV）[1 分]</strong><span class="score-pill score-0">原卷 0/1</span></div>
+            <div class="box-mistake"><strong>❌ 你的错法：</strong>用了光强公式 <code>I = E / (At)</code>，把 <code>mW</code> 当成了 <code>10⁹</code>，算出总功率 <code>2×10⁶ W</code>。记住：<strong>光强公式算的是整束光的总能量，算“单个光子”只用 E = hc/λ！</strong></div>
+            <div class="box-solve">
+              <strong class="hdr">✅ 满分标准步骤：</strong>
+              <div class="formula-block">E = <span class="frac"><span>h c</span><span>λ</span></span> = <span class="frac"><span>6.63 × 10⁻³⁴ × 3.0 × 10⁸</span><span>600 × 10⁻⁹</span></span> = 3.315 × 10⁻¹⁹ J</div>
+              换算为电子伏特（eV），除以基本电荷 <span class="math">e</span> = 1.6 × 10⁻¹⁹ C：
+              <div class="formula-block">E = <span class="frac"><span>3.315 × 10⁻¹⁹</span><span>1.6 × 10⁻¹⁹</span></span> = <strong>2.07 eV</strong></div>
+            </div>
+          </div>
+
+          <div class="subq-block">
+            <div class="subq-head"><strong>(a)(ii) 求每秒到达光敏表面的光子数目 [1 分]</strong><span class="score-pill score-0">原卷 0/1</span></div>
+            <div class="box-mistake"><strong>❌ 你的错法：</strong>把算错的数除以了电子电荷 <code>1.6×10⁻¹⁹</code>，而不是除以<strong>单个光子能量（焦耳）</strong>！</div>
+            <div class="box-solve">
+              <strong class="hdr">✅ 满分标准步骤：</strong>
+              第 1 步：算每秒照射到表面上的<strong>总能量（光功率 P）</strong>，盯紧单位换算！<br>
+              • 光强 <span class="math">I</span> = 10 mW m⁻² = <strong>10 × 10⁻³</strong> W m⁻²<br>
+              • 面积 <span class="math">A</span> = 20 mm² = 20 × (10⁻³ m)² = <strong>20 × 10⁻⁶</strong> m²<br>
+              <div class="formula-block">P = I · A = (10 × 10⁻³) × (20 × 10⁻⁶) = 2.0 × 10⁻⁷ J s⁻¹</div>
+              第 2 步：总能量 ÷ 单光子能量（单位必须都是 J！）：
+              <div class="formula-block">N = <span class="frac"><span>P</span><span>E<sub>photon</sub></span></span> = <span class="frac"><span>2.0 × 10⁻⁷</span><span>3.315 × 10⁻¹⁹</span></span> = <strong>6.03 × 10¹¹ s⁻¹</strong>（用 2.07 eV 算得 6.04 × 10¹¹）</div>
+            </div>
+          </div>
+
+          <div class="subq-block">
+            <div class="subq-head"><strong>(b)(i) 求金属板的逸出功 φ（单位：J）[2 分]</strong><span class="score-pill score-0">原卷 0/2</span></div>
+            <div class="box-mistake"><strong>❌ 你的致命错误：</strong>公式 <code>eVₛ = hf − φ</code> 写对了！但代入时直接写了 <code>h × (600×10⁻⁹)</code>，<strong>把波长 λ 直接当成频率 f</strong>！</div>
+            <div class="box-solve">
+              <strong class="hdr">✅ 满分标准步骤：</strong>
+              由橙光数据（λ = 600 nm，遏止电压 <span class="math">V</span><sub>s</sub> = 1.3 V）：
+              <div class="formula-block">e V<sub>s</sub> = <span class="frac"><span>h c</span><span>λ</span></span> − φ &nbsp;⇒&nbsp; φ = <span class="frac"><span>h c</span><span>λ</span></span> − e V<sub>s</sub></div>
+              <div class="formula-block">φ = 3.315 × 10⁻¹⁹ − (1.6 × 10⁻¹⁹)(1.3) = 3.315 × 10⁻¹⁹ − 2.08 × 10⁻¹⁹ = <strong>1.235 × 10⁻¹⁹ J</strong>（≈ 1.24 × 10⁻¹⁹ J）</div>
+            </div>
+          </div>
+
+          <div class="subq-block">
+            <div class="subq-head"><strong>(b)(ii) 求蓝光的截距 X [2 分]</strong><span class="score-pill score-0">原卷 0/2</span></div>
+            <div class="box-mistake"><strong>❌ 你的错法：</strong>再次把 <code>480×10⁻⁹</code> 直接当成频率 f，且忘了除以 e，也漏了坐标轴的<strong>负号</strong>！</div>
+            <div class="box-solve">
+              <strong class="hdr">✅ 满分标准步骤：</strong>
+              同一种金属，逸出功 φ = 1.235 × 10⁻¹⁹ J <strong>不变</strong>！先求蓝光单光子能量：
+              <div class="formula-block">E<sub>blue</sub> = <span class="frac"><span>6.63 × 10⁻³⁴ × 3.0 × 10⁸</span><span>480 × 10⁻⁹</span></span> = 4.144 × 10⁻¹⁹ J</div>
+              <div class="formula-block">e V<sub>s,blue</sub> = E<sub>blue</sub> − φ = 4.144 × 10⁻¹⁹ − 1.235 × 10⁻¹⁹ = 2.909 × 10⁻¹⁹ J</div>
+              <div class="formula-block">V<sub>s,blue</sub> = <span class="frac"><span>2.909 × 10⁻¹⁹</span><span>1.6 × 10⁻¹⁹</span></span> = 1.82 V &nbsp;⇒&nbsp; 因为 X 在负半轴，所以 <strong>X = −1.82 V</strong></div>
+            </div>
+          </div>
+
+          <div class="subq-block">
+            <div class="subq-head"><strong>(b)(iii) 解释为何橙光的饱和电流比蓝光高 [2 分]</strong><span class="score-pill score-half">原卷 1/2</span></div>
+            <div class="box-mistake"><strong>⚠️ 为何扣了 1 分：</strong>你写了“橙光波长大 → 频率小 → 相同光强下射出更多光电子”，<strong>漏写了最关键的中间得分点：“单光子能量更小 (E = hf) → 每秒入射光子数更多”</strong>！</div>
+            <div class="box-solve">
+              <strong class="hdr">✅ HKDSE 满分四步逻辑链（背下来直接拿 2 分）：</strong>
+              1. Orange light has a longer wavelength (lower frequency) than blue light, so <strong>each orange photon carries less energy</strong> (<span class="math">E</span> = <span class="math">hc</span>/<span class="math">λ</span>). [1分]<br>
+              2. For the <strong>same intensity</strong> (same total energy per unit area per second), <strong>more orange photons arrive per second</strong>, so more photoelectrons are emitted per second ⇒ higher saturation current. [1分]
+            </div>
+          </div>
+
+          <div class="subq-block">
+            <div class="subq-head"><strong>(b)(iv) 求橙光饱和电流 Y [2 分]</strong><span class="score-pill score-full">原卷 2/2 ✓</span></div>
+            <div class="box-tip"><strong>💡 顺手帮你纠一个笔误：</strong>你算出 Y = 0.5 A 拿了满分很棒！但草稿里中间那行写了 <code>N ∝ f</code>（写反了！应该是 <strong>N ∝ 1/f ∝ λ</strong>，幸好你下面比例式 <code>0.4 / Y = 480 / 600</code> 是按正比于 λ 列的，下次别把中间步骤写反导致丢步骤分哦！）。</div>
+          </div>
+
+          <div class="en-model-box">
+            <div class="en-model-hdr">
+              <h4>🇬🇧 Full English Model Answer — Q.2 (HKDSE Marking Scheme Style)</h4>
+              <span class="en-model-badge">Total: 10 Marks · Exam-Ready Template</span>
+            </div>
+            <div class="en-model-item">
+              <strong>(a)(i)</strong> Energy of each orange photon:<br>
+              <span class="math">E</span> = <span class="frac"><span><span class="math">hc</span></span><span><span class="math">λ</span></span></span> = <span class="frac"><span>(6.63 × 10⁻³⁴)(3.0 × 10⁸)</span><span>600 × 10⁻⁹</span></span> = 3.315 × 10⁻¹⁹ J<br>
+              In eV: <span class="math">E</span> = <span class="frac"><span>3.315 × 10⁻¹⁹</span><span>1.6 × 10⁻¹⁹</span></span> = <strong>2.07 eV</strong> <span class="mk">1A</span>
+            </div>
+            <div class="en-model-item">
+              <strong>(a)(ii)</strong> Total light energy incident on the photosensitive surface per second (power):<br>
+              <span class="math">P</span> = <span class="math">IA</span> = (10 × 10⁻³)(20 × 10⁻⁶) = 2.0 × 10⁻⁷ W<br>
+              Number of photons reaching the surface per second:<br>
+              <span class="math">N</span> = <span class="frac"><span><span class="math">P</span></span><span><span class="math">E</span></span></span> = <span class="frac"><span>2.0 × 10⁻⁷</span><span>3.315 × 10⁻¹⁹</span></span> = <strong>6.03 × 10¹¹ s⁻¹</strong> <em>(also accept 6.04 × 10¹¹ using 2.07 eV)</em> <span class="mk">1A</span>
+            </div>
+            <div class="en-model-item">
+              <strong>(b)(i)</strong> By Einstein’s photoelectric equation:<br>
+              <span class="math">eV</span><sub>s</sub> = <span class="frac"><span><span class="math">hc</span></span><span><span class="math">λ</span></span></span> − <span class="math">φ</span> <span class="mk">1M</span><br>
+              (1.6 × 10⁻¹⁹)(1.3) = 3.315 × 10⁻¹⁹ − <span class="math">φ</span><br>
+              <span class="math">φ</span> = 3.315 × 10⁻¹⁹ − 2.08 × 10⁻¹⁹ = <strong>1.24 × 10⁻¹⁹ J</strong> <em>(1.235 × 10⁻¹⁹ J)</em> <span class="mk">1A</span>
+            </div>
+            <div class="en-model-item">
+              <strong>(b)(ii)</strong> For blue light (<span class="math">λ</span> = 480 nm), using the same work function <span class="math">φ</span> = 1.235 × 10⁻¹⁹ J:<br>
+              <span class="math">eV</span><sub>s,blue</sub> = <span class="frac"><span>(6.63 × 10⁻³⁴)(3.0 × 10⁸)</span><span>480 × 10⁻⁹</span></span> − 1.235 × 10⁻¹⁹ = 4.144 × 10⁻¹⁹ − 1.235 × 10⁻¹⁹ = 2.909 × 10⁻¹⁹ J <span class="mk">1M</span><br>
+              <span class="math">V</span><sub>s,blue</sub> = <span class="frac"><span>2.909 × 10⁻¹⁹</span><span>1.6 × 10⁻¹⁹</span></span> = 1.82 V &nbsp;⇒&nbsp; Since <em>X</em> lies on the negative voltage axis, <strong><em>X</em> = −1.82 V</strong> <span class="mk">1A</span>
+            </div>
+            <div class="en-model-item">
+              <strong>(b)(iii)</strong> Orange light has a longer wavelength (lower frequency) than blue light, so <strong>each orange photon carries less energy</strong> (<span class="math">E</span> = <span class="math">hc</span>/<span class="math">λ</span>). <span class="mk">1A</span><br>
+              For the <strong>same intensity</strong> (same incident energy per unit area per second), <strong>more orange photons reach the photosensitive surface per second</strong>, causing more photoelectrons to be emitted per second and hence a higher saturation current. <span class="mk">1A</span>
+            </div>
+            <div class="en-model-item">
+              <strong>(b)(iv)</strong> Assuming every photon ejects one photoelectron, saturation current <span class="math">I</span><sub>sat</sub> = <span class="math">Ne</span> = <span class="frac"><span><span class="math">IAe</span></span><span><span class="math">hc</span>/<span class="math">λ</span></span></span> ∝ <span class="math">λ</span> (for constant intensity <span class="math">I</span>). <span class="mk">1M</span><br>
+              <span class="frac"><span><span class="math">Y</span></span><span>0.4</span></span> = <span class="frac"><span>600</span><span>480</span></span> &nbsp;⇒&nbsp; <strong><span class="math">Y</span> = 0.5 A</strong> <span class="mk">1A</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:28px 0 12px;color:var(--primary-dark);">⚡ Section C：Energy &amp; Use of Energy 能源与能源的使用 — 选择题错题 (2题)</h3>
+    <div id="paper2SecCContainer"></div>
+
+    <h3 style="margin:26px 0 12px;color:var(--primary-dark);">🏢 Section C：Q.3 Structured Question 建筑热传导与 OTTV（你的得分：6 / 10）</h3>
+    <div id="p2-q3" class="q-card" data-qid="p2-q3">
+      <div class="q-header">
+        <div class="q-title-wrap">
+          <span class="q-num">Paper 2 · Q.3 大题</span>
+          <span class="q-tag">热传导方向与 OTTV</span>
+        </div>
+        <div class="ans-badges">
+          <span class="ans-wrong">原卷得分：6 / 10（丢在 (a)(iii) 和 (b)）</span>
+          <span class="ans-right">目标：10 / 10</span>
+          <button class="master-btn" onclick="toggleMaster('p2-q3')">☐ 标记已懂</button>
+        </div>
+      </div>
+      <div class="q-body">
+        <div class="q-prompt">
+          <div class="en">A 12 m × 12 m × 20 m concrete building has 15 circular windows (diameter 2 m, thickness 5 cm) on each of its 4 sides. Walls &amp; roof are 25 cm thick. (a) On a <strong>winter day</strong>, indoor temperature is <strong>3°C above outdoor</strong>. Find (i) conduction rate (you got 21100 W ✓), (ii) solar radiation rate (you got 28300 W ✓), (iii) net heat transfer rate and direction. (b) Annual average heat gain = 42000 W; check if OTTV complies with HK limit 24 W m⁻².</div>
+          <div class="zh">前两小问你算得非常漂亮（导热 21132 W、太阳辐射 28274 W，全部满分！），只卡在了 (a)(iii) 方向判断和 (b) OTTV 计算！</div>
+        </div>
+
+        <div class="svg-stage">
+          <svg viewBox="0 0 460 170" width="460" height="170">
+            <defs>
+              <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+              </marker>
+              <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+              </marker>
+            </defs>
+            <!-- Building wall cross-section -->
+            <rect x="200" y="20" width="24" height="130" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <text x="212" y="164" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">建筑外墙+窗</text>
+            <!-- Outdoor / Indoor labels -->
+            <rect x="18" y="22" width="160" height="126" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="98" y="44" font-size="13" font-weight="bold" fill="#1d4ed8" text-anchor="middle">室外 Outdoor（冬天较冷）</text>
+            <rect x="246" y="22" width="196" height="126" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+            <text x="344" y="44" font-size="13" font-weight="bold" fill="#c2410c" text-anchor="middle">室内 Indoor（暖气高 3°C）</text>
+            <!-- Radiation arrow INWARD -->
+            <line x1="60" y1="80" x2="365" y2="80" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrRed)"/>
+            <text x="195" y="72" font-size="12.5" font-weight="bold" fill="#dc2626" text-anchor="middle">太阳辐射向内 +28 274 W ☀️</text>
+            <!-- Conduction arrow OUTWARD -->
+            <line x1="365" y1="122" x2="65" y2="122" stroke="#2563eb" stroke-width="3.5" marker-end="url(#arrBlue)"/>
+            <text x="230" y="114" font-size="12.5" font-weight="bold" fill="#1d4ed8" text-anchor="middle">热量从热(室)传向冷(外) −21 132 W ❄️</text>
+          </svg>
+        </div>
+
+        <div class="reveal-bar"><button class="reveal-btn" onclick="revealCard(this)">👁️ 显示 Q.3 大题失分小问精讲</button></div>
+        <div class="explain-wrap">
+          <div class="subq-block">
+            <div class="subq-head"><strong>(a)(iii) 求通过建筑外围的净传热率及方向 [2 分]</strong><span class="score-pill score-0">原卷 0/2</span></div>
+            <div class="box-mistake"><strong>❌ 你的错法：</strong>直接把两数相加 <code>21100 + 28300 = 49400 W</code>！这是<strong>夏天</strong>的套路（室外热，导热和辐射都向内才相加）。题目明确写了是 <strong>winter day（冬天）</strong>，室内比室外高 3°C！</div>
+            <div class="box-solve">
+              <strong class="hdr">✅ 满分标准步骤：</strong>
+              • 导热方向：热 → 冷，即 <strong>室内 → 室外（向外散热 21 132 W）</strong><br>
+              • 太阳辐射：经玻璃射入室内，即 <strong>室外 → 室内（向内吸热 28 274 W）</strong><br>
+              • 两者方向相反，净传热率相减：
+              <div class="formula-block">P<sub>net</sub> = 28 274 − 21 132 = <strong>7142 W ≈ 7140 W</strong>（方向：<strong>from outdoor to indoor / 向室内</strong>）</div>
+            </div>
+          </div>
+
+          <div class="subq-block">
+            <div class="subq-head"><strong>(b) 判断 OTTV 是否符合香港 24 W m⁻² 的法定上限 [2 分]</strong><span class="score-pill score-0">原卷 0/2</span></div>
+            <div class="box-solve">
+              <strong class="hdr">✅ 满分标准步骤：</strong>
+              先求建筑外围总面积（<strong>4 面外墙 + 1 个屋顶，不算地板！</strong>）：
+              <div class="formula-block">A<sub>envelope</sub> = 4 × (12 × 20) + (12 × 12) = 960 + 144 = 1104 m²</div>
+              <div class="formula-block">OTTV = <span class="frac"><span>42 000 W</span><span>1104 m²</span></span> = <strong>38.0 W m⁻²</strong> &gt; 24 W m⁻²</div>
+              结论：<strong>No</strong>, the building does <strong>not</strong> comply with the statutory limit because its OTTV (38.0 W m⁻²) exceeds 24 W m⁻².
+            </div>
+          </div>
+
+          <div class="en-model-box">
+            <div class="en-model-hdr">
+              <h4>🇬🇧 Full English Model Answer — Q.3 (HKDSE Marking Scheme Style)</h4>
+              <span class="en-model-badge">Total: 10 Marks · Exam-Ready Template</span>
+            </div>
+            <div class="en-model-item">
+              <strong>(a)(i)</strong> Total area of the circular glass windows:<br>
+              <span class="math">A</span><sub>glass</sub> = 4 × 15 × π(1)² = 60π ≈ 188.5 m²<br>
+              Total area of building envelope (4 walls + roof): <span class="math">A</span><sub>total</sub> = 4(12 × 20) + (12 × 12) = 1104 m²<br>
+              Total area of concrete walls and roof: <span class="math">A</span><sub>concrete</sub> = 1104 − 60π ≈ 915.5 m²<br>
+              Rate of heat transfer by conduction:<br>
+              <span class="math">P</span><sub>cond</sub> = <span class="math">k</span><sub>glass</sub> <span class="math">A</span><sub>glass</sub> <span class="frac"><span>Δ<span class="math">T</span></span><span><span class="math">d</span><sub>glass</sub></span></span> + <span class="math">k</span><sub>concrete</sub> <span class="math">A</span><sub>concrete</sub> <span class="frac"><span>Δ<span class="math">T</span></span><span><span class="math">d</span><sub>concrete</sub></span></span> <span class="mk">1M</span><br>
+              <span class="math">P</span><sub>cond</sub> = 0.8 × 188.5 × <span class="frac"><span>3</span><span>0.05</span></span> + 1.1 × 915.5 × <span class="frac"><span>3</span><span>0.25</span></span> = 9048 + 12085 = 21 132 W ≈ <strong>21 100 W</strong> (or 21.1 kW) <span class="mk">1A</span>
+            </div>
+            <div class="en-model-item">
+              <strong>(a)(ii)</strong> Rate of heat transfer by solar radiation through the windows:<br>
+              <span class="math">P</span><sub>rad</sub> = 150 × <span class="math">A</span><sub>glass</sub> = 150 × 4 × 15 × π(1)² <span class="mk">1M</span><br>
+              <span class="math">P</span><sub>rad</sub> = 28 274 W ≈ <strong>28 300 W</strong> (or 28.3 kW) <span class="mk">1A</span>
+            </div>
+            <div class="en-model-item">
+              <strong>(a)(iii)</strong> Since the indoor temperature is 3 °C above the outdoor temperature on a winter day, heat is lost <em>outwards</em> by conduction while solar radiation transfers heat <em>inwards</em>.<br>
+              Net rate of heat transfer: <span class="math">P</span><sub>net</sub> = 28 274 − 21 132 = <strong>7140 W</strong> <em>(accept 7200 W from rounded values)</em> <span class="mk">1A</span><br>
+              Direction of net heat flow: <strong>from the outdoor environment to the indoor environment (inwards)</strong>. <span class="mk">1A</span>
+            </div>
+            <div class="en-model-item">
+              <strong>(b)</strong> Overall Thermal Transfer Value (OTTV):<br>
+              OTTV = <span class="frac"><span>Average rate of heat gain</span><span>Total area of building envelope</span></span> = <span class="frac"><span>42 000</span><span>4(12 × 20) + 12 × 12</span></span> = <span class="frac"><span>42 000</span><span>1104</span></span> = <strong>38.0 W m⁻²</strong> <span class="mk">1M</span><br>
+              Since 38.0 W m⁻² &gt; 24 W m⁻², <strong>no</strong>, the building does <strong>not</strong> comply with the statutory limit in Hong Kong. <span class="mk">1A</span>
+            </div>
+            <div class="en-model-item">
+              <strong>(c)</strong> Any <strong>two</strong> of the following measures (1 mark each):<br>
+              • Use double-glazed glass / low-emissivity (low-e) glass / tinted solar-control film for the windows. <span class="mk">1A</span><br>
+              • Install external sun-shading devices (e.g. overhangs, blinds, or louvres) outside the windows. <span class="mk">1A</span><br>
+              <em>(Other valid answers: reduce the total window area / paint exterior walls a light colour / add thermal insulation layers to the walls and roof.)</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: FULL ANSWER SHEET MATRIX ==================== -->
+  <section id="tab-matrix" class="section-panel">
+    <div class="card" style="margin-bottom:20px;">
+      <h2 class="sec-title">📋 Paper 1A 全卷 33 题答题卡复盘（15 + 1 = 16 / 33）</h2>
+      <p class="sec-desc">绿色 = 做对（15题）｜ 蓝色 = Q20 原判错后更正为对（+1题）｜ 红色 = 错题（17题，<strong>点击任意红格直接跳转精讲</strong>）。</p>
+      <div class="matrix-grid" id="p1Matrix"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 class="sec-title">📘 Paper 2 选修 B（原子世界）战况</h2>
+        <div class="matrix-grid" id="p2BMatrix"></div>
+      </div>
+      <div class="card">
+        <h2 class="sec-title">⚡ Paper 2 选修 C（能源使用）战况</h2>
+        <div class="matrix-grid" id="p2CMatrix"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  G12 HKDSE Physics 专属错题扫盲与精讲报告 · 依据 <code>f6PHY pp.pdf</code> 与答题卡逐题核算生成 · 所有公式与图解离线可用
+</footer>
+
+<script>
+// ===================== SVG DIAGRAM GENERATORS =====================
+const SVGS = {
+  q4: `<svg viewBox="0 0 380 185" width="380" height="185">
+    <defs>
+      <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2563eb"/></marker>
+      <marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#059669"/></marker>
+      <marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#dc2626"/></marker>
+    </defs>
+    <!-- Turning centre axis -->
+    <line x1="60" y1="15" x2="60" y2="165" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="60" y="178" font-size="11.5" fill="#475569" text-anchor="middle">左转圆心方向</text>
+    <!-- Road -->
+    <line x1="20" y1="152" x2="360" y2="152" stroke="#334155" stroke-width="2.5"/>
+    <!-- Car rear view -->
+    <rect x="200" y="90" width="90" height="44" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <rect x="215" y="68" width="60" height="24" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+    <rect x="208" y="134" width="16" height="18" rx="3" fill="#0f172a"/>
+    <rect x="266" y="134" width="16" height="18" rx="3" fill="#0f172a"/>
+    <text x="245" y="116" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">车尾视角</text>
+    <!-- Forces on left tyre (216, 152) -->
+    <line x1="216" y1="152" x2="216" y2="55" stroke="#2563eb" stroke-width="2.5" marker-end="url(#aB)"/>
+    <text x="224" y="54" font-size="12" font-weight="bold" fill="#2563eb">支持力 R (向上)</text>
+    <line x1="216" y1="152" x2="120" y2="152" stroke="#dc2626" stroke-width="2.5" marker-end="url(#aR)"/>
+    <text x="155" y="144" font-size="12" font-weight="bold" fill="#dc2626" text-anchor="middle">摩擦力 f (向左提供向心力)</text>
+    <!-- Resultant -->
+    <line x1="216" y1="152" x2="128" y2="62" stroke="#059669" stroke-width="3.5" marker-end="url(#aG)"/>
+    <line x1="128" y1="62" x2="216" y2="62" stroke="#94a3b8" stroke-dasharray="3,3"/>
+    <line x1="128" y1="62" x2="128" y2="152" stroke="#94a3b8" stroke-dasharray="3,3"/>
+    <text x="122" y="52" font-size="13" font-weight="bold" fill="#059669" text-anchor="middle">地面对轮胎合力 (选 A ↖)</text>
+  </svg>`,
+
+  q5: `<svg viewBox="0 0 400 175" width="400" height="175">
+    <defs><marker id="ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#334155"/></marker></defs>
+    <text x="200" y="18" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">v–t 图像面积秒杀法（位移 = 面积）</text>
+    <!-- Axes -->
+    <line x1="55" y1="145" x2="365" y2="145" stroke="#334155" stroke-width="2" marker-end="url(#ar5)"/>
+    <line x1="55" y1="150" x2="55" y2="28" stroke="#334155" stroke-width="2" marker-end="url(#ar5)"/>
+    <text x="355" y="164" font-size="12" fill="#334155">t / s</text>
+    <text x="26" y="38" font-size="12" fill="#334155">v</text>
+    <!-- Shaded areas -->
+    <polygon points="55,45 195,95 195,145 55,145" fill="#bbf7d0" opacity="0.85"/>
+    <polygon points="195,95 335,145 195,145" fill="#fde68a" opacity="0.85"/>
+    <!-- Line -->
+    <line x1="55" y1="45" x2="335" y2="145" stroke="#0f172a" stroke-width="3"/>
+    <line x1="195" y1="95" x2="195" y2="145" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="48" y="49" font-size="12" font-weight="bold" text-anchor="end">u=2.4</text>
+    <text x="195" y="162" font-size="12" font-weight="bold" fill="#059669" text-anchor="middle">1.25 s</text>
+    <text x="335" y="162" font-size="12" font-weight="bold" text-anchor="middle">2.5 s</text>
+    <text x="125" y="112" font-size="13" font-weight="bold" fill="#065f46" text-anchor="middle">面积占 3/4</text>
+    <text x="125" y="130" font-size="13" font-weight="bold" fill="#065f46" text-anchor="middle">= 2.25 m ✅</text>
+    <text x="242" y="135" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">占 1/4 = 0.75 m</text>
+  </svg>`,
+
+  q7: `<svg viewBox="0 0 430 175" width="430" height="175">
+    <defs>
+      <marker id="ar7b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2563eb"/></marker>
+      <marker id="ar7r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#dc2626"/></marker>
+      <marker id="ar7g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#059669"/></marker>
+    </defs>
+    <!-- Left: Wrong X+Y -->
+    <text x="95" y="20" font-size="12.5" font-weight="bold" fill="#dc2626" text-anchor="middle">❌ 你画成了 X + Y</text>
+    <line x1="35" y1="60" x2="145" y2="60" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ar7b)"/>
+    <text x="90" y="52" font-size="12" fill="#2563eb" text-anchor="middle">X = 8.0 N</text>
+    <line x1="35" y1="60" x2="35" y2="140" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#ar7r)"/>
+    <text x="25" y="105" font-size="12" fill="#64748b" text-anchor="end">Y=6</text>
+    <line x1="35" y1="60" x2="142" y2="138" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#ar7r)"/>
+    <text x="105" y="132" font-size="11.5" fill="#dc2626">斜向下 (错!)</text>
+    <!-- Divider -->
+    <line x1="205" y1="15" x2="205" y2="165" stroke="#e2e8f0" stroke-width="2"/>
+    <!-- Right: Correct X-Y = X + (-Y) -->
+    <text x="315" y="20" font-size="12.5" font-weight="bold" fill="#059669" text-anchor="middle">✅ 正确：X − Y = X + (−Y)</text>
+    <line x1="240" y1="125" x2="355" y2="125" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ar7b)"/>
+    <text x="298" y="143" font-size="12" fill="#2563eb" text-anchor="middle">X = 8.0 N</text>
+    <line x1="355" y1="125" x2="355" y2="42" stroke="#059669" stroke-width="2.5" marker-end="url(#ar7g)"/>
+    <text x="364" y="88" font-size="12" font-weight="bold" fill="#059669">−Y = 6.0 N (向上!)</text>
+    <line x1="240" y1="125" x2="352" y2="44" stroke="#059669" stroke-width="3.5" marker-end="url(#ar7g)"/>
+    <text x="282" y="75" font-size="12.5" font-weight="bold" fill="#059669" text-anchor="middle">10.0 N (向上37°)</text>
+    <path d="M 275 125 A 35 35 0 0 0 268 104" fill="none" stroke="#059669" stroke-width="1.8"/>
+    <text x="290" y="117" font-size="11.5" font-weight="bold" fill="#059669">37°</text>
+  </svg>`,
+
+  q8: `<svg viewBox="0 0 430 165" width="430" height="165">
+    <defs><marker id="ar8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#334155"/></marker></defs>
+    <!-- F-t -->
+    <text x="95" y="18" font-size="12.5" font-weight="bold" fill="#334155" text-anchor="middle">题目给的 F–t 图</text>
+    <line x1="30" y1="135" x2="170" y2="135" stroke="#334155" stroke-width="2" marker-end="url(#ar8)"/>
+    <line x1="30" y1="140" x2="30" y2="30" stroke="#334155" stroke-width="2" marker-end="url(#ar8)"/>
+    <line x1="30" y1="135" x2="145" y2="45" stroke="#2563eb" stroke-width="3"/>
+    <text x="15" y="38" font-size="12" fill="#334155">F</text>
+    <text x="145" y="152" font-size="12" fill="#334155">t</text>
+    <text x="100" y="115" font-size="11.5" fill="#2563eb" text-anchor="middle">制动力逐渐增大</text>
+    <text x="100" y="129" font-size="11.5" fill="#2563eb" text-anchor="middle">⇒ 减速度 |a| 增大</text>
+    <!-- Arrow -->
+    <text x="200" y="92" font-size="22" font-weight="bold" fill="#059669" text-anchor="middle">⇒</text>
+    <!-- v-t -->
+    <text x="320" y="18" font-size="12.5" font-weight="bold" fill="#059669" text-anchor="middle">正确 v–t 图（选 D）</text>
+    <line x1="245" y1="135" x2="395" y2="135" stroke="#334155" stroke-width="2" marker-end="url(#ar8)"/>
+    <line x1="245" y1="140" x2="245" y2="30" stroke="#334155" stroke-width="2" marker-end="url(#ar8)"/>
+    <!-- Wrong B dashed -->
+    <line x1="245" y1="45" x2="365" y2="135" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text x="290" y="116" font-size="11" fill="#dc2626">B(错:恒力)</text>
+    <!-- Correct D curve -->
+    <path d="M 245 45 Q 330 48, 365 135" fill="none" stroke="#059669" stroke-width="3.5"/>
+    <text x="335" y="68" font-size="11.5" font-weight="bold" fill="#059669">越来越陡!</text>
+    <text x="228" y="38" font-size="12" fill="#334155">v</text>
+    <text x="365" y="152" font-size="12" fill="#334155">t</text>
+  </svg>`,
+
+  q12: `<svg viewBox="0 0 360 175" width="360" height="175">
+    <defs>
+      <marker id="ar12b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2563eb"/></marker>
+      <marker id="ar12g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#059669"/></marker>
+    </defs>
+    <!-- Ceiling -->
+    <line x1="120" y1="20" x2="240" y2="20" stroke="#334155" stroke-width="3"/>
+    <!-- Arc -->
+    <path d="M 180 140 A 120 120 0 0 0 282 82" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <!-- String at angle -->
+    <line x1="180" y1="20" x2="255" y2="112" stroke="#334155" stroke-width="2"/>
+    <circle cx="255" cy="112" r="11" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+    <!-- Tension vector -->
+    <line x1="255" y1="112" x2="215" y2="63" stroke="#2563eb" stroke-width="3" marker-end="url(#ar12b)"/>
+    <text x="235" y="58" font-size="12" font-weight="bold" fill="#2563eb">张力 T (指向圆心)</text>
+    <!-- Velocity vector (tangent, perpendicular to string!) -->
+    <line x1="255" y1="112" x2="206" y2="152" stroke="#059669" stroke-width="3" marker-end="url(#ar12g)"/>
+    <text x="276" y="155" font-size="12" font-weight="bold" fill="#059669" text-anchor="middle">速度 v (沿切线)</text>
+    <!-- Right angle mark -->
+    <text x="225" y="114" font-size="13" font-weight="bold" fill="#dc2626">90°</text>
+    <text x="95" y="95" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">每时每刻 T ⊥ v</text>
+    <text x="95" y="115" font-size="12.5" font-weight="bold" fill="#059669" text-anchor="middle">⇒ W = Ts cos90° = 0</text>
+  </svg>`,
+
+  q15: `<svg viewBox="0 0 400 185" width="400" height="185">
+    <defs><marker id="ar15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#dc2626"/></marker></defs>
+    <!-- Media backgrounds -->
+    <rect x="20" y="15" width="360" height="52" fill="#f8fafc"/>
+    <rect x="20" y="67" width="360" height="62" fill="#e0f2fe"/>
+    <rect x="20" y="129" width="360" height="44" fill="#fefce8"/>
+    <!-- Boundaries -->
+    <line x1="20" y1="67" x2="380" y2="67" stroke="#334155" stroke-width="2"/>
+    <line x1="20" y1="129" x2="380" y2="129" stroke="#334155" stroke-width="2"/>
+    <text x="355" y="45" font-size="13" font-weight="bold" fill="#334155">I (n₁)</text>
+    <text x="355" y="102" font-size="13" font-weight="bold" fill="#0369a1">II (n₂ 最大)</text>
+    <text x="355" y="155" font-size="13" font-weight="bold" fill="#854d0e">III (n₃ 最小)</text>
+    <!-- Normals -->
+    <line x1="150" y1="20" x2="150" y2="125" stroke="#64748b" stroke-dasharray="4,3"/>
+    <line x1="205" y1="72" x2="205" y2="165" stroke="#64748b" stroke-dasharray="4,3"/>
+    <!-- Light Ray -->
+    <line x1="65" y1="22" x2="150" y2="67" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ar15)"/>
+    <line x1="150" y1="67" x2="205" y2="129" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ar15)"/>
+    <line x1="205" y1="129" x2="260" y2="67" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ar15)"/>
+    <text x="122" y="42" font-size="12" font-weight="bold" fill="#dc2626">θ₁ (大)</text>
+    <text x="160" y="108" font-size="12" font-weight="bold" fill="#0369a1">θ₂ (小)</text>
+    <text x="190" y="114" font-size="11.5" font-weight="bold" fill="#0369a1" text-anchor="end">同为θ₂</text>
+    <text x="270" y="116" font-size="12" font-weight="bold" fill="#dc2626">发生全反射 TIR!</text>
+  </svg>`,
+
+  q17: `<svg viewBox="0 0 440 165" width="440" height="165">
+    <!-- 10 cm grid -->
+    <rect x="20" y="25" width="400" height="100" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+    <!-- Vertical grid lines every 40px = 1 cm -->
+    <g stroke="#cbd5e1" stroke-width="1">
+      <line x1="60" y1="25" x2="60" y2="125"/><line x1="100" y1="25" x2="100" y2="125"/>
+      <line x1="140" y1="25" x2="140" y2="125"/><line x1="180" y1="25" x2="180" y2="125"/>
+      <line x1="220" y1="25" x2="220" y2="125"/><line x1="260" y1="25" x2="260" y2="125"/>
+      <line x1="300" y1="25" x2="300" y2="125"/><line x1="340" y1="25" x2="340" y2="125"/>
+      <line x1="380" y1="25" x2="380" y2="125"/>
+      <line x1="20" y1="50" x2="420" y2="50"/><line x1="20" y1="75" x2="420" y2="75"/><line x1="20" y1="100" x2="420" y2="100"/>
+    </g>
+    <!-- Waveform: medium peak at x=40, tall peak at x=240, medium peak at x=440 -> Wait: 10cm = 400px -->
+    <path d="M 20 82 L 32 82 L 40 46 L 48 82 L 62 82 L 70 110 L 78 82 L 135 82 Q 145 70 155 82 L 188 82 L 196 110 L 204 82 L 214 82 L 222 30 L 230 82 L 245 82 L 253 110 L 261 82 L 315 82 Q 325 70 335 82 L 368 82 L 376 110 L 384 82 L 392 82 L 400 46 L 408 82 L 420 82" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+    <!-- Highlight peaks -->
+    <circle cx="40" cy="46" r="4" fill="#dc2626"/>
+    <circle cx="222" cy="30" r="4.5" fill="#2563eb"/>
+    <circle cx="400" cy="46" r="4" fill="#dc2626"/>
+    <text x="222" y="18" font-size="11.5" font-weight="bold" fill="#2563eb" text-anchor="middle">最高峰（跟左右两峰高度不同！）</text>
+    <!-- Period bracket -->
+    <line x1="40" y1="142" x2="400" y2="142" stroke="#059669" stroke-width="2.5"/>
+    <line x1="40" y1="135" x2="40" y2="149" stroke="#059669" stroke-width="2.5"/>
+    <line x1="400" y1="135" x2="400" y2="149" stroke="#059669" stroke-width="2.5"/>
+    <text x="220" y="158" font-size="12.5" font-weight="bold" fill="#059669" text-anchor="middle">1 个完整周期 = 10 cm（× 2 ms/cm = 20 ms ⇒ f = 50 Hz）</text>
+  </svg>`,
+
+  q23: `<svg viewBox="0 0 430 140" width="430" height="140">
+    <defs>
+      <marker id="a23r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#dc2626"/></marker>
+      <marker id="a23b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2563eb"/></marker>
+    </defs>
+    <line x1="20" y1="75" x2="410" y2="75" stroke="#334155" stroke-width="2"/>
+    <!-- Charges -->
+    <circle cx="155" cy="75" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="155" y="80" font-size="12" font-weight="bold" fill="#dc2626" text-anchor="middle">+Q</text>
+    <circle cx="290" cy="75" r="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="290" y="80" font-size="12" font-weight="bold" fill="#1d4ed8" text-anchor="middle">−2Q</text>
+    <!-- Point A -->
+    <circle cx="75" cy="75" r="4.5" fill="#059669"/>
+    <text x="75" y="102" font-size="13" font-weight="bold" fill="#059669" text-anchor="middle">A ✅</text>
+    <line x1="75" y1="60" x2="35" y2="60" stroke="#dc2626" stroke-width="2.2" marker-end="url(#a23r)"/>
+    <line x1="75" y1="45" x2="115" y2="45" stroke="#2563eb" stroke-width="2.2" marker-end="url(#a23b)"/>
+    <text x="75" y="28" font-size="11" font-weight="bold" fill="#059669" text-anchor="middle">反向且大小可相等!</text>
+    <!-- Point B -->
+    <circle cx="205" cy="75" r="4" fill="#dc2626"/>
+    <text x="205" y="102" font-size="12.5" font-weight="bold" fill="#dc2626" text-anchor="middle">B ❌</text>
+    <line x1="205" y1="58" x2="245" y2="58" stroke="#dc2626" stroke-width="2.2" marker-end="url(#a23r)"/>
+    <line x1="205" y1="44" x2="245" y2="44" stroke="#2563eb" stroke-width="2.2" marker-end="url(#a23b)"/>
+    <text x="225" y="28" font-size="11" font-weight="bold" fill="#dc2626" text-anchor="middle">两力同向右,无法抵消!</text>
+    <!-- Point D -->
+    <circle cx="370" cy="75" r="4" fill="#64748b"/>
+    <text x="370" y="102" font-size="12" fill="#64748b" text-anchor="middle">D (离-2Q太近)</text>
+  </svg>`,
+
+  q29: `<svg viewBox="0 0 380 175" width="380" height="175">
+    <defs><marker id="a29" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#0f172a"/></marker></defs>
+    <!-- Uniform B field dots -->
+    <rect x="30" y="15" width="320" height="145" rx="12" fill="#f0f9ff" stroke="#7dd3fc"/>
+    <g fill="#0284c7" font-size="14">
+      <text x="55" y="38">•</text><text x="115" y="38">•</text><text x="185" y="38">•</text><text x="255" y="38">•</text><text x="315" y="38">•</text>
+      <text x="55" y="90">•</text><text x="315" y="90">•</text>
+      <text x="55" y="142">•</text><text x="115" y="142">•</text><text x="185" y="142">•</text><text x="255" y="142">•</text><text x="315" y="142">•</text>
+    </g>
+    <text x="335" y="34" font-size="11.5" font-weight="bold" fill="#0369a1" text-anchor="end">B 垂直纸面向外 (匀强)</text>
+    <!-- Metal Plate -->
+    <rect x="130" y="55" width="120" height="62" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
+    <text x="122" y="54" font-size="12" font-weight="bold">W</text>
+    <text x="256" y="54" font-size="12" font-weight="bold">X</text>
+    <text x="122" y="128" font-size="12" font-weight="bold">Z</text>
+    <text x="256" y="128" font-size="12" font-weight="bold">Y</text>
+    <!-- Charges separated -->
+    <text x="142" y="75" font-size="14" font-weight="bold" fill="#dc2626">+</text>
+    <text x="142" y="92" font-size="14" font-weight="bold" fill="#dc2626">+</text>
+    <text x="142" y="109" font-size="14" font-weight="bold" fill="#dc2626">+</text>
+    <text x="236" y="75" font-size="15" font-weight="bold" fill="#2563eb">−</text>
+    <text x="236" y="92" font-size="15" font-weight="bold" fill="#2563eb">−</text>
+    <text x="236" y="109" font-size="15" font-weight="bold" fill="#2563eb">−</text>
+    <text x="190" y="90" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">两侧有感生电压!</text>
+    <!-- Fall arrow -->
+    <line x1="190" y1="118" x2="190" y2="152" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a29)"/>
+    <text x="200" y="148" font-size="11.5" font-weight="bold" fill="#059669">无电流 ⇒ a = g</text>
+  </svg>`,
+
+  p2_21: `<svg viewBox="0 0 380 175" width="380" height="175">
+    <defs><marker id="a21" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#334155"/></marker></defs>
+    <!-- Gold atom -->
+    <circle cx="210" cy="82" r="65" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <circle cx="210" cy="78" r="10" fill="#dc2626"/>
+    <text x="210" y="62" font-size="11.5" font-weight="bold" fill="#dc2626" text-anchor="middle">金原子核 (+79e)</text>
+    <!-- Incoming alpha -->
+    <line x1="40" y1="98" x2="155" y2="98" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a21)"/>
+    <circle cx="40" cy="98" r="5" fill="#2563eb"/>
+    <text x="78" y="90" font-size="12" font-weight="bold" fill="#2563eb" text-anchor="middle">α 粒子 (+2e) 在核下方入射</text>
+    <!-- Impossible upward paths -->
+    <path d="M 155 98 Q 180 70, 150 25" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <text x="148" y="20" font-size="11" fill="#dc2626">(i) 向上 ❌</text>
+    <path d="M 155 98 Q 225 95, 275 30" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <text x="292" y="30" font-size="11" fill="#dc2626">(ii) 向上吸引 ❌</text>
+    <!-- Possible downward repulsive paths -->
+    <path d="M 155 98 Q 225 102, 315 130" fill="none" stroke="#059669" stroke-width="2.8"/>
+    <text x="320" y="134" font-size="11.5" font-weight="bold" fill="#059669">(iii) 向下小偏转 ✅</text>
+    <path d="M 155 98 Q 195 110, 225 162" fill="none" stroke="#059669" stroke-width="2.8"/>
+    <text x="235" y="166" font-size="11.5" font-weight="bold" fill="#059669">(iv) 向下大偏转 ✅</text>
+  </svg>`,
+
+  p2_37: `<svg viewBox="0 0 430 160" width="430" height="160">
+    <!-- Left: Correct A -->
+    <rect x="10" y="10" width="195" height="140" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="107" y="28" font-size="12.5" font-weight="bold" fill="#065f46" text-anchor="middle">✅ 选项 A（正确接法）</text>
+    <line x1="35" y1="50" x2="88" y2="50" stroke="#0f172a" stroke-width="2"/>
+    <line x1="116" y1="50" x2="170" y2="50" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="102" cy="50" r="14" fill="#fff" stroke="#0f172a" stroke-width="2"/><text x="102" y="55" font-size="12" font-weight="bold" text-anchor="middle">M</text>
+    <line x1="35" y1="50" x2="35" y2="128" stroke="#0f172a" stroke-width="2"/>
+    <!-- Bulb middle -->
+    <line x1="35" y1="90" x2="90" y2="90" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="102" cy="90" r="12" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><text x="102" y="94" font-size="11" text-anchor="middle">灯</text>
+    <line x1="114" y1="90" x2="152" y2="90" stroke="#0f172a" stroke-width="2"/>
+    <!-- Battery bottom -->
+    <line x1="35" y1="128" x2="96" y2="128" stroke="#0f172a" stroke-width="2"/>
+    <line x1="96" y1="118" x2="96" y2="138" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="104" y1="122" x2="104" y2="134" stroke="#0f172a" stroke-width="4"/>
+    <line x1="104" y1="128" x2="180" y2="128" stroke="#0f172a" stroke-width="2"/>
+    <!-- 2-way switch attached to M! -->
+    <line x1="170" y1="50" x2="170" y2="74" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="170" cy="74" r="3" fill="#059669"/>
+    <circle cx="152" cy="90" r="3" fill="#0f172a"/>
+    <circle cx="180" cy="90" r="3" fill="#0f172a"/>
+    <line x1="180" y1="90" x2="180" y2="128" stroke="#0f172a" stroke-width="2"/>
+    <line x1="170" y1="74" x2="154" y2="89" stroke="#059669" stroke-width="2.5"/>
+    <text x="107" y="145" font-size="10.5" fill="#065f46" text-anchor="middle">M可在「接电池驱动」与「接灯制动」间切换</text>
+
+    <!-- Right: Wrong B -->
+    <rect x="225" y="10" width="195" height="140" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="322" y="28" font-size="12.5" font-weight="bold" fill="#991b1b" text-anchor="middle">❌ 选项 B（你错选的）</text>
+    <text x="322" y="72" font-size="12" fill="#991b1b" text-anchor="middle">开关刀片接在「灯泡」上！</text>
+    <text x="322" y="96" font-size="11.5" fill="#334155" text-anchor="middle">• 往上扳：灯接马达 M</text>
+    <text x="322" y="114" font-size="11.5" fill="#334155" text-anchor="middle">• 往下扳：灯接电池</text>
+    <text x="322" y="136" font-size="11.5" font-weight="bold" fill="#dc2626" text-anchor="middle">电池永远连不上马达 M，车根本动不了！</text>
+  </svg>`,
+
+  p2_38: `<svg viewBox="0 0 380 165" width="380" height="165">
+    <defs><marker id="a38" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#ea580c"/></marker></defs>
+    <!-- Sunlight vertical -->
+    <line x1="95" y1="15" x2="95" y2="75" stroke="#ea580c" stroke-width="2" marker-end="url(#a38)"/>
+    <line x1="125" y1="15" x2="125" y2="75" stroke="#ea580c" stroke-width="2" marker-end="url(#a38)"/>
+    <line x1="255" y1="15" x2="255" y2="75" stroke="#ea580c" stroke-width="2" marker-end="url(#a38)"/>
+    <text x="190" y="25" font-size="12" font-weight="bold" fill="#ea580c" text-anchor="middle">垂直阳光 1000 W m⁻²</text>
+    <!-- Ground -->
+    <line x1="30" y1="138" x2="350" y2="138" stroke="#334155" stroke-width="2.5"/>
+    <!-- Panel A (50 deg) -->
+    <line x1="75" y1="55" x2="145" y2="138" stroke="#1d4ed8" stroke-width="5"/>
+    <text x="68" y="88" font-size="12" font-weight="bold" fill="#1d4ed8" text-anchor="end">板 A (15 m²)</text>
+    <text x="122" y="132" font-size="11.5" font-weight="bold" fill="#1d4ed8">50°</text>
+    <!-- Projection A -->
+    <line x1="75" y1="138" x2="145" y2="138" stroke="#059669" stroke-width="4"/>
+    <text x="110" y="155" font-size="11.5" font-weight="bold" fill="#059669" text-anchor="middle">有效面积 15 cos50°</text>
+    <!-- Panel B (30 deg) -->
+    <line x1="190" y1="78" x2="295" y2="138" stroke="#7c3aed" stroke-width="5"/>
+    <text x="275" y="95" font-size="12" font-weight="bold" fill="#7c3aed">板 B (30 m²)</text>
+    <text x="255" y="132" font-size="11.5" font-weight="bold" fill="#7c3aed">30°</text>
+    <line x1="190" y1="138" x2="295" y2="138" stroke="#059669" stroke-width="4"/>
+    <text x="245" y="155" font-size="11.5" font-weight="bold" fill="#059669" text-anchor="middle">有效面积 30 cos30°</text>
+  </svg>`
+};
+
+// ===================== PAPER 1A WRONG QUESTIONS DATA =====================
+const PAPER1A_WRONG = [
+  {
+    id: 'q4', num: 'Q4', cat: 'mechanics', tag: '圆周运动 · 向心力',
+    student: 'C', correct: 'A',
+    en: 'The figure shows a motor vehicle (rear view) about to make a left-hand turn. Which figure correctly shows the direction of the resultant force acting on the left-hand tyre by the road surface?',
+    zh: '汽车车尾视角，正准备向左转弯。求地面对左侧轮胎的合力方向。',
+    options: ['A. 指向左上方 (↖)', 'B. 垂直向上 + 水平向左分解画法', 'C. 指向右上方 (↗)', 'D. 垂直向上 + 水平向右'],
+    svg: SVGS.q4,
+    mistake: '你选了 <strong>C（右上方）</strong>。这是最常见的错觉：坐车左转时，人感觉自己“被甩向右边”，于是误以为摩擦力向右！其实那只是惯性错觉——<strong>要让车向左拐弯，地面必须给轮胎一个指向圆心（向左）的摩擦力</strong>！',
+    solve: `地面对轮胎施加两个力：<br>
+      1. <strong>竖直向上的支持力 R</strong>（托住车身重量）。<br>
+      2. <strong>水平向左的摩擦力 f</strong>（指向左转圆心，提供向心力）。<br>
+      将“向上”和“向左”合成，合力必指向<strong>左上方（↖）</strong>，故选 <strong>A</strong>！`,
+    tip: '口诀：转弯向心力永远指向圆心（左转指向左，右转指向右），再叠加上向上的支持力，合力永远斜向弯道内侧上方！'
+  },
+  {
+    id: 'q5', num: 'Q5', cat: 'mechanics', tag: '运动学 · 光滑斜面匀减速',
+    student: 'B', correct: 'C',
+    en: 'A small object is projected up a smooth inclined plane. It travels 3.0 m and comes to momentary rest after 2.5 s. What is the distance travelled up the incline in the first 1.25 s?',
+    zh: '小物体沿光滑斜面上滑，经过 2.5 s 走了 3.0 m 后瞬间静止。求前 1.25 s 走过的距离。',
+    options: ['A. 0.75 m', 'B. 1.50 m', 'C. 2.25 m', 'D. 2.50 m'],
+    svg: SVGS.q5,
+    mistake: '① 你的卷面草稿直接写了 <code>a = 9.81</code> ❌——只有自由落体加速度才是 9.81，斜面上是 <code>g sinθ</code>！<br>② 你选了 <strong>B (1.50 m)</strong>，是因为误以为“时间一半 = 路程一半”。但物体在做<strong>匀减速运动</strong>：前半段时间速度快，走得远；后半段时间速度慢，走得近！',
+    solve: `<strong>方法一（v–t 图像面积秒杀法）：</strong><br>
+      把匀减速到 0 倒过来看，就是从静止匀加速！位移 ∝ t²。<br>
+      • 后半段时间（1.25 s）只走总距离的 (1/2)² = <strong>1/4</strong>，即 0.75 m。<br>
+      • 所以前半段时间（前 1.25 s）走了 <strong>3/4</strong> × 3.0 m = <strong>2.25 m</strong>！<br><br>
+      <strong>方法二（SUVAT 公式硬算）：</strong><br>
+      由 <span class="math">s</span> = (<span class="math">u</span> + <span class="math">v</span>)<span class="math">t</span> / 2 ⇒ 3.0 = (<span class="math">u</span> + 0)(2.5)/2 ⇒ <span class="math">u</span> = 2.4 m s⁻¹。<br>
+      加速度 <span class="math">a</span> = (0 − 2.4)/2.5 = −0.96 m s⁻²。<br>
+      代入 <span class="math">t</span> = 1.25 s：<span class="math">s</span> = 2.4(1.25) + ½(−0.96)(1.25)² = 3.0 − 0.75 = <strong>2.25 m</strong>！`,
+    tip: '凡是“匀减速到静止”求前半段时间位移，答案永远是总位移的 3/4；求后半段时间位移永远是 1/4！'
+  },
+  {
+    id: 'q6', num: 'Q6', cat: 'mechanics', tag: '物理量纲与 SI 单位',
+    student: 'D', correct: 'A',
+    en: 'Which physical quantity could have a unit equivalent to N s² m⁻¹?',
+    zh: '以下哪个物理量的单位等价于 N s² m⁻¹？',
+    options: ['A. Mass (质量)', 'B. Power (功率)', 'C. Acceleration (加速度)', 'D. Momentum (动量)'],
+    mistake: '你选了 <strong>D（动量）</strong>。动量的单位是 <code>kg m s⁻¹ = N s</code>（冲量 F·t），没有 s² 也没有 m⁻¹！遇到复杂组合单位不要凭感觉猜，用 <code>F = ma</code> 代进去约分只需 5 秒。',
+    solve: `<strong>方法一（直接拆牛顿 N）：</strong>因为 1 N = 1 kg m s⁻²，<br>
+      <div class="formula-block">N · s² · m⁻¹ = (kg · m · s⁻²) · s² · m⁻¹ = <strong>kg</strong>（质量 Mass）</div>
+      <strong>方法二（由 F = ma 反推）：</strong>m = F / a ⇒ 单位 = N / (m s⁻²) = <strong>N s² m⁻¹</strong>。<br>
+      顺便对照其余选项：Power = N m s⁻¹；Acceleration = m s⁻²；Momentum = N s。`,
+    tip: '看到带 N 的陌生单位题，一律把 N 换成 kg·m·s⁻²，约完直接出答案，100% 不出错！'
+  },
+  {
+    id: 'q7', num: 'Q7', cat: 'mechanics', tag: '矢量减法 (X − Y)',
+    student: 'A', correct: 'B',
+    en: 'Two perpendicular vectors X = 8.0 N (right) and Y = 6.0 N (downwards). What is the magnitude and direction of vector (X − Y)?',
+    zh: '两个互相垂直的矢量 X = 8.0 N（向右）、Y = 6.0 N（向下），求矢量 (X − Y) 的大小和方向。',
+    options: ['A. 10.0 N, 37° downwards from X', 'B. 10.0 N, 37° upwards from X', 'C. 14.0 N, 53° downwards from X', 'D. 14.0 N, 53° upwards from X'],
+    svg: SVGS.q7,
+    mistake: '看你在卷面上画的图：你把向右的 8 和向下的 6 直接合成了斜向下，那是 <strong>X + Y</strong>，不是 <strong>X − Y</strong>！而且题目里选项 A 被你划掉了下划线又涂了 A，说明没把减号变成“反向”！',
+    solve: `1. 把减法变成加法：<span class="vec">X</span> − <span class="vec">Y</span> = <span class="vec">X</span> + (−<span class="vec">Y</span>)。<br>
+      2. 原来 <span class="vec">Y</span> 向下，所以 <strong>−<span class="vec">Y</span> 指向正上方</strong>（大小仍为 6.0 N）。<br>
+      3. 向右 8.0 N 与向上 6.0 N 合成：<br>
+      • 大小 = √(8.0² + 6.0²) = <strong>10.0 N</strong><br>
+      • 夹角 tanθ = 6.0 / 8.0 = 0.75 ⇒ θ = <strong>37° 向上 (upwards)</strong>，故选 <strong>B</strong>！`,
+    tip: '看到矢量减法 A − B，立刻用笔把 B 箭头反过来画成 −B，绝不在脑子里硬想！'
+  },
+  {
+    id: 'q8', num: 'Q8', cat: 'mechanics', tag: '牛顿第二定律 · F-t 与 v-t 图像',
+    student: 'B', correct: 'D',
+    en: 'A driver stops his car in time t by gradually increasing the total braking force linearly from 0. Which graph shows how the speed varies with time?',
+    zh: '司机逐渐线性增大刹车力使车在时间 t 内停下。哪幅图正确表示速度随时间的变化？',
+    options: ['A. 先陡后缓向下弯的曲线', 'B. 向下倾斜的直线', 'C. S 形曲线', 'D. 先缓后陡向下弯的曲线'],
+    svg: SVGS.q8,
+    mistake: '你选了 <strong>B（向下直线）</strong>。直线的斜率是恒定的，代表减速度不变、即<strong>刹车力恒定</strong>！而题目 F–t 图是斜向上直线，说明刹车力从 0 <strong>越来越大</strong>。',
+    solve: `由牛顿第二定律 <span class="math">F</span> = <span class="math">ma</span>：<br>
+      • t = 0 时，刹车力 F = 0 ⇒ 减速度 a = 0 ⇒ <strong>v–t 图起点的切线是水平的（平缓）</strong>。<br>
+      • 随着时间推移，刹车力 F 增大 ⇒ 减速度大小 |a| 增大 ⇒ <strong>v–t 图越来越陡峭</strong>地掉到 0。<br>
+      符合“先平缓、后陡峭”的只有 <strong>D</strong>！`,
+    tip: '牢记图像对应关系：F ∝ a = v–t 图的斜率！力增大 = 曲线越来越陡；力恒定 = 直线；力减小 = 曲线越来越平！'
+  },
+  {
+    id: 'q12', num: 'Q12', cat: 'mechanics', tag: '机械能守恒 · 张力做功',
+    student: 'A', correct: 'B',
+    en: 'A 3 kg metal sphere suspended by a cord swings from rest through a vertical drop of 0.4 m to its lowest point (no air resistance). Which statements are correct? (1) Speed at lowest point is 2.80 m s⁻¹. (2) Work done by tension is zero. (3) If a 4 kg sphere is used, speed increases.',
+    zh: '3 kg 金属球用细绳悬挂，从静止摆下竖直高度 0.4 m 至最低点（不计空气阻力）。判断三条陈述正误。',
+    options: ['A. (1) only', 'B. (1) and (2) only', 'C. (2) and (3) only', 'D. (1), (2) and (3)'],
+    svg: SVGS.q12,
+    mistake: '你算对了 (1)（2.80 m s⁻¹）也排除了 (3)，却在卷面上把 (2) 打了 <strong>×</strong>！你误以为“绳子一直拉着球运动，所以张力肯定做了功”。',
+    solve: `• <strong>(1) 正确：</strong>机械能守恒 mgh = ½mv² ⇒ v = √(2gh) = √(2 × 9.81 × 0.4) = <strong>2.80 m s⁻¹</strong>。<br>
+      • <strong>(2) 正确：</strong>单摆做圆弧运动时，绳子张力 T 沿半径指向圆心，而小球的瞬时运动方向沿圆弧切线，<strong>每时每刻 T ⊥ v（夹角 90°）</strong>，因此 W = Fs cos90° = <strong>0</strong>！<br>
+      • <strong>(3) 错误：</strong>由 v = √(2gh)，速度与质量 m 无关，换 4 kg 速度仍为 2.80 m s⁻¹。<br>
+      故选 <strong>B</strong>！`,
+    tip: '凡是做圆周/圆弧运动，指向圆心的力（张力、支持力、万有引力）永远与速度垂直，做功恒为 0！'
+  },
+  {
+    id: 'q13', num: 'Q13', cat: 'mechanics', tag: '匀速圆周运动 · 向心加速度',
+    student: 'B', correct: 'A',
+    en: 'An object travels at constant speed around a horizontal circle of radius 1.0 m in one second. What is the magnitude of its acceleration?',
+    zh: '物体以恒定速率在半径 1.0 m 的水平圆周上运动，1 秒转一圈，求其加速度大小。',
+    options: ['A. 4π² m s⁻²', 'B. 2π m s⁻²', 'C. 10 m s⁻²', 'D. zero'],
+    mistake: '看你的卷面草稿，你写的是 <code>= v / r</code> ❌——<strong>把向心加速度公式的平方给丢了！</strong>所以算出了 2π / 1 = 2π（选项 B）！',
+    solve: `周期 <span class="math">T</span> = 1 s，半径 <span class="math">r</span> = 1.0 m：<br>
+      线速度 <span class="math">v</span> = 2πr / T = 2π(1.0) / 1 = 2π m s⁻¹。<br>
+      向心加速度（<strong>千万别忘平方！</strong>）：
+      <div class="formula-block">a = <span class="frac"><span>v²</span><span>r</span></span> = <span class="frac"><span>(2π)²</span><span>1.0</span></span> = <strong>4π² m s⁻²</strong></div>
+      （也可用角速度 ω = 2π/T = 2π rad s⁻¹ ⇒ a = ω²r = 4π² m s⁻²）。故选 <strong>A</strong>！`,
+    tip: '用单位检查法防漏平方：v/r 的单位是 (m s⁻¹)/m = s⁻¹（不是加速度！）；只有 v²/r 才是 m s⁻²！'
+  },
+  {
+    id: 'q14', num: 'Q14', cat: 'mechanics', tag: '万有引力 · 轨道速度（空题）',
+    student: '未填涂', correct: 'A',
+    en: 'Planet P (mass 6.0 × 10²⁴ kg) has a moon orbiting at an average distance of 400 000 km from its centre. What is the orbital speed of the moon?',
+    zh: '行星 P 质量 6.0 × 10²⁴ kg，卫星在距其中心 400 000 km 处绕行，求卫星轨道速度。',
+    options: ['A. 1.0 km s⁻¹', 'B. 2.0 km s⁻¹', 'C. 0.5 km s⁻¹', 'D. 0.05 km s⁻¹'],
+    mistake: '这道题你画了草图标了数据，但答题卡完全<strong>空着没涂</strong>！说明考场上忘了天体轨道速度公式。其实这题是纯套公式送分题！',
+    solve: `万有引力提供向心力：<br>
+      <div class="formula-block"><span class="frac"><span>G M m</span><span>r²</span></span> = <span class="frac"><span>m v²</span><span>r</span></span> &nbsp;⇒&nbsp; v = √(<span class="frac"><span>G M</span><span>r</span></span>)</div>
+      注意单位换算：<span class="math">r</span> = 400 000 km = <strong>4.0 × 10⁸ m</strong>，G = 6.67 × 10⁻¹¹ N m² kg⁻²（卷首常数表会给！）：
+      <div class="formula-block">v = √(<span class="frac"><span>6.67 × 10⁻¹¹ × 6.0 × 10²⁴</span><span>4.0 × 10⁸</span></span>) = √(1.00 × 10⁶) = 1000 m s⁻¹ = <strong>1.0 km s⁻¹</strong></div>
+      故选 <strong>A</strong>！`,
+    tip: '天体绕行万能起手式永远只有一句：GMm / r² = mv² / r = mω²r！考试时别忘了把 km 乘 10³ 变 m！'
+  },
+  {
+    id: 'q15', num: 'Q15', cat: 'waves', tag: '光的折射与全反射（三层介质）',
+    student: 'A', correct: 'B',
+    en: 'A light ray travels from medium I into medium II (bends towards normal) and undergoes total internal reflection at the parallel II–III boundary. Which statements are correct? (1) Speed in I > speed in II. (2) Wavelength in II > wavelength in I. (3) Refractive index of I > refractive index of III.',
+    zh: '光线从介质 I 射入介质 II（偏向法线），再在平行的 II–III 界面发生全反射。判断 (1)(2)(3) 正误。',
+    options: ['A. (1) and (2) only', 'B. (1) and (3) only', 'C. (2) and (3) only', 'D. (1), (2) and (3)'],
+    svg: SVGS.q15,
+    mistake: '你在卷面上给 (2) 打了 ✓、给 (3) 打了 ×，刚好全反！① 光进光密介质变慢时，频率不变，所以波长会变<strong>短</strong>（v = fλ），不是变长！② 没用平行界面“同角对比法”比较 n₁ 和 n₃。',
+    solve: `• <strong>(1) 正确：</strong>光从 I 到 II 偏向法线 ⇒ II 更密（n₂ > n₁）⇒ 由 v = c/n，<strong>v₁ > v₂</strong>。<br>
+      • <strong>(2) 错误：</strong>折射时频率 f 不变，由 v = fλ，光速越慢波长越短，故 <strong>λ₂ < λ₁</strong>。<br>
+      • <strong>(3) 正确（超级经典不等式！）：</strong>因为两个界面平行，II–III 处的入射角等于 I–II 处的折射角 θ₂。<br>
+      &nbsp;&nbsp;① 在 I–II 界面发生了折射（没有全反射）：n₂ sinθ₂ = n₁ sinθ₁ &lt; n₁（因为 sinθ₁ &lt; 1）。<br>
+      &nbsp;&nbsp;② 同样的角 θ₂ 在 II–III 界面却发生了<strong>全反射</strong>：n₂ sinθ₂ ≥ n₃。<br>
+      &nbsp;&nbsp;联立两式：<strong>n₃ ≤ n₂ sinθ₂ &lt; n₁ ⇒ n₁ > n₃</strong>！故选 <strong>B</strong>！`,
+    tip: '口诀：折射率越大，光速越慢、波长越短、光线越靠近法线！在相同入射角下，能全反射的那一侧，折射率一定更小！'
+  },
+  {
+    id: 'q17', num: 'Q17', cat: 'waves', tag: '示波器 CRO 波形与频率',
+    student: 'C', correct: 'B',
+    en: 'A periodic signal is displayed on a CRO screen (1 cm squares, time base = 2 ms cm⁻¹). What is the frequency of this periodic signal?',
+    zh: '周期信号显示在示波器屏幕上（每格 1 cm，时基为 2 ms cm⁻¹），求该周期信号的频率。',
+    options: ['A. 25 Hz', 'B. 50 Hz', 'C. 75 Hz', 'D. 100 Hz'],
+    svg: SVGS.q17,
+    mistake: '你选了 <strong>C (75 Hz)</strong>。这题有个极其狡猾的视觉陷阱：屏幕中间的波峰比左右两边的波峰<strong>更高</strong>！所以它不是每 5 格重复一次，而是每 <strong>10 格</strong>才完整重复一次！',
+    solve: `仔细观察波形高度：<br>
+      • 第 1 格处是中等波峰，第 6 格处是<strong>超高波峰</strong>，第 11 格处再次出现中等波峰。<br>
+      • 因此 1 个完整重复周期占 <strong>10 格 = 10 cm</strong>！<br>
+      • 周期 <span class="math">T</span> = 10 cm × 2 ms cm⁻¹ = 20 ms = <strong>0.02 s</strong>。<br>
+      • 频率 <span class="math">f</span> = 1 / T = 1 / 0.02 = <strong>50 Hz</strong>！故选 <strong>B</strong>！`,
+    tip: '看 CRO 周期时，一定要确认两个波峰不仅形状像、而且“高度和周围小峰”完全一模一样才算一个完整周期！'
+  },
+  {
+    id: 'q23', num: 'Q23', cat: 'em', tag: '静电场 · 库仑力零点',
+    student: 'B', correct: 'A',
+    en: 'Two point charges +Q (left) and −2Q (right) are situated on a line. At which point (A, B, C or D) could the resultant electrostatic force be zero?',
+    zh: '同一直线上放 +Q 和 −2Q 两个点电荷，求静电合力可能为零的位置（A 在 +Q 左边，B/C 在中间，D 在 −2Q 右边）。',
+    options: ['A. Point A (+Q 左侧)', 'B. Point B (两者之间偏左)', 'C. Point C (两者中点)', 'D. Point D (−2Q 右侧)'],
+    svg: SVGS.q23,
+    mistake: '你选了 <strong>B</strong>。你记得“靠近小电荷”，但忘了先判断<strong>力的方向</strong>！放一个试探正电荷在中间 B 点，左边的 +Q 向右推它，右边的 −2Q 向右吸它，两力同向叠加，永远不可能抵消！',
+    solve: `1. <strong>先定区间（方向相反才可能抵消）：</strong>+Q 与 −2Q 为<strong>异号电荷</strong>，放在中间（B、C）两力同向；放在外侧（A、D）两力反向，故排除 B、C。<br>
+      2. <strong>再定远近（大小相等）：</strong><span class="math">kQq</span>/<span class="math">r</span>₁² = <span class="math">k</span>(2<span class="math">Q</span>)<span class="math">q</span>/<span class="math">r</span>₂² ⇒ 必须离电量小的 +Q 更近（r₁ &lt; r₂），即 <strong>A 点</strong>！`,
+    tip: '死记 12 字口诀：“同号在中间，异号在两边；永远靠近电量小的一边！”'
+  },
+  {
+    id: 'q25', num: 'Q25', cat: 'em', tag: '电路 · 非理想电流表',
+    student: 'C', correct: 'B',
+    en: 'The ammeter in series with a resistor and battery is NOT ideal. Let I_R be current through resistor, I_A be ammeter reading, and I_0 be current without the ammeter. Which relations are correct? (1) I_A = I_R  (2) I_A < I_0  (3) I_R = I_0',
+    zh: '串联电路中的电流表是非理想的。判断电流表读数 I_A、电阻电流 I_R 与不接电流表时电流 I_0 的关系。',
+    options: ['A. (2) only', 'B. (1) and (2) only', 'C. (1) and (3) only', 'D. (2) and (3) only'],
+    mistake: '你选了 <strong>C（认为 I_R = I_0）</strong>，说明忽略了题目加粗前提 <strong>not ideal（非理想）</strong>！只有理想电流表电阻才为 0，非理想电流表是有电阻 R_A 的！',
+    solve: `• <strong>(1) I_A = I_R 正确：</strong>电流表与电阻<strong>串联</strong>，串联电路处处电流相等。<br>
+      • <strong>(2) I_A &lt; I_0 正确：</strong>不接电流表时 I_0 = V / R；接入非理想电流表（内阻 R_A > 0）后总电阻变大为 R + R_A，故 I_A = I_R = V / (R + R_A) &lt; I_0。<br>
+      • <strong>(3) I_R = I_0 错误：</strong>由上可知 I_R &lt; I_0。故选 <strong>B</strong>！`,
+    tip: '秒记：非理想电流表 = 电阻 > 0（串联后拉小电流）；非理想电压表 = 电阻有限（并联后分走电流、拉小并联总电阻）。'
+  },
+  {
+    id: 'q26', num: 'Q26', cat: 'em', tag: '家用电力 · 功率与电阻',
+    student: 'C', correct: 'A',
+    en: 'An electric heater provides High (H) and Low (L) heating levels. Which statements are correct? (1) Output power is greater at H. (2) Input voltage is lower at L. (3) Resistance between live and neutral pins is the same for H and L.',
+    zh: '电暖炉有高档(H)和低档(L)。判断关于输出功率、输入电压与火线零线间电阻的三条陈述。',
+    options: ['A. (1) only', 'B. (2) only', 'C. (1) and (3) only', 'D. (1), (2) and (3)'],
+    mistake: '太可惜了！看你的原试卷，你明明在 (1) 旁打了 ✓，在 (3) 旁打了 <strong>×</strong>，结果涂答题卡时手滑涂成了 <strong>C（(1) and (3)）</strong>！这是白丢的一分！',
+    solve: `• <strong>(1) 正确：</strong>H 档让房间热得更快 ⇒ 输出功率 P 更大。<br>
+      • <strong>(2) 错误：</strong>插在墙上插座里，市电输入电压恒为 <strong>220 V</strong>，调档不会改变市电电压！<br>
+      • <strong>(3) 错误：</strong>由 <span class="math">P</span> = <span class="math">V</span>² / <span class="math">R</span>，V 恒定，要改变功率 P 就必须改变等效电阻 R（H 档电阻小，L 档电阻大）。<br>
+      故选 <strong>A</strong>！`,
+    tip: '涂卡一定要核对！同时牢记：所有插墙家用电器，输入电压固定 220 V，调档调的是内部电阻 R（如串并联发热丝）。'
+  },
+  {
+    id: 'q28', num: 'Q28', cat: 'em', tag: '磁场 · 平行通电导线相互作用',
+    student: 'B', correct: 'A',
+    en: 'Two long straight parallel wires carry currents of different sizes in the SAME direction. Which statements are correct? (1) Magnetic forces form an action-reaction pair. (2) The two wires attract each other. (3) If both current directions are reversed, they will repel.',
+    zh: '两根平行长直导线通有大小不同、方向相同的电流。判断 (1)(2)(3) 正误。',
+    options: ['A. (1) and (2) only', 'B. (1) and (3) only', 'C. (2) and (3) only', 'D. (1), (2) and (3)'],
+    mistake: '你在卷面上把 (2) 划掉了，选了 B！你把<strong>电流</strong>当成了<strong>电荷</strong>（误以为“同向相斥”），并且忘了“两根同时反向后依然同向”！',
+    solve: `• <strong>(1) 正确：</strong>两导线间的磁力满足牛顿第三定律，是一对作用力与反作用力（大小均为 F = μ₀I₁I₂L / 2πd，即使 I₁ ≠ I₂ 受力也相等）。<br>
+      • <strong>(2) 正确：</strong>用右手定则 + 弗莱明左手定则可证：<strong>同向电流互相吸引，反向电流互相排斥！</strong><br>
+      • <strong>(3) 错误：</strong>两根电流<strong>同时反向</strong>后，它们依然是“同向电流”，依然互相<strong>吸引</strong>！<br>
+      故选 <strong>A</strong>！`,
+    tip: '对比背诵：电荷“同斥异吸”，平行电流“同吸反斥”！两条都反 = 没变（还是同向 = 还是吸引）。'
+  },
+  {
+    id: 'q29', num: 'Q29', cat: 'em', tag: '电磁感应 · 感生电压 vs 感生电流',
+    student: 'C', correct: 'B',
+    en: 'A rectangular metal plate WXYZ parallel to the vertical is released from rest and cuts across a UNIFORM magnetic field throughout its motion (no air resistance). Which statement is correct?',
+    zh: '矩形金属板在竖直平面内从静止释放，全程在匀强磁场中切割磁感线（不计空气阻力）。哪项正确？',
+    options: ['A. A current is induced throughout the motion.', 'B. A voltage is induced across sides WZ and XY.', 'C. The plate falls with an acceleration less than g.', 'D. The plate falls with a constant speed.'],
+    svg: SVGS.q29,
+    mistake: '你在卷面上把 B 划掉了，选了 <strong>C（加速度小于 g）</strong>！你看到金属板在磁场中下落就条件反射套楞次定律“有磁阻力减速”，忘了前提是<strong>全程处于匀强磁场内部（磁通量没变！）</strong>！',
+    solve: `1. 金属板全程在<strong>匀强磁场</strong>中，穿过整个板的磁通量 Φ = BA <strong>保持不变（ΔΦ = 0）</strong>！<br>
+      2. 因此回路中没有净感生电动势 ⇒ <strong>无感生电流</strong>（排除 A）⇒ 没有安培力阻碍 ⇒ 金属板仅受重力，以 <strong>a = g 自由落体</strong>（排除 C、D）！<br>
+      3. 但是，板内的自由电子随板向下切割磁感线，受洛伦兹力向 XY 边聚集（WZ 边带正电），因此在左右两边 WZ 与 XY 之间<strong>确实产生感生电压（动生电动势 ε = Blv）</strong>！故选 <strong>B</strong>！`,
+    tip: 'HKDSE 压轴级必考辨析：只有“进入”或“离开”磁场边界时 ΔΦ ≠ 0 才会有涡流和减速！完全在匀强磁场内部运动时：有感生电压，无感生电流，a = g！'
+  },
+  {
+    id: 'q32', num: 'Q32', cat: 'nuclear', tag: '核衰变与同位素',
+    student: 'A', correct: 'B',
+    en: 'Nuclide P turns into Q, R and S in order after three decay processes (1), (2) and (3). P and S are isotopes of the same element. Which deduction MUST be correct?',
+    zh: '核素 P 依次经 3 次衰变变成 Q、R、S，已知 P 和 S 是同一元素的同位素。哪项推论一定正确？',
+    options: ['A. P and S have the same mass number.', 'B. Q and R are not isotopes of the same element.', 'C. All P, Q, R and S have the same atomic number.', 'D. Processes (1), (2) and (3) are beta decays.'],
+    mistake: '你选了 <strong>A（认为 P 和 S 质量数相同）</strong>！刚好把同位素定义记反了：同位素是<strong>原子序数 Z（质子数）相同，质量数 A 不同</strong>！',
+    solve: `要让 P 经 3 次核衰变后原子序数 Z 回到原值，唯一组合是 <strong>1 次 α 衰变（ΔZ = −2, ΔA = −4）+ 2 次 β 衰变（各 ΔZ = +1, ΔA = 0）</strong>（顺序任意，−2+1+1 = 0）：<br>
+      • <strong>A 错：</strong>因为经过了 1 次 α 衰变，S 的质量数比 P <strong>少 4</strong>（A_S = A_P − 4）。<br>
+      • <strong>B 对：</strong>Q 到 R 只经过 <strong>1 次</strong> α 或 β 衰变，原子序数 Z 必然改变（−2 或 +1），所以 Q 和 R 绝对不是同一种元素，绝不可能是同位素！<br>
+      • <strong>C 错：</strong>每次衰变 Z 都变，不可能 4 个全相同。<br>
+      • <strong>D 错：</strong>3 次全 β 衰变会使 Z 增加 3，回不到原元素。故选 <strong>B</strong>！`,
+    tip: '记住：3 次衰变回到同位素 = 必为 1α + 2β（ΔZ = 0, ΔA = −4），中间每走一步元素都会变！'
+  },
+  {
+    id: 'q33', num: 'Q33', cat: 'nuclear', tag: '核裂变基础概念',
+    student: 'D', correct: 'A',
+    en: 'Which of the following statements about fission reactions MUST be correct? (1) Uranium-238 nuclei are split. (2) Fission reactions are triggered by bombardment of protons. (3) Lighter nuclei are produced.',
+    zh: '关于核裂变反应，以下哪项陈述必然正确？(1) 铀-238 原子核被分裂 (2) 由质子轰击引发 (3) 产生更轻的原子核。',
+    options: ['A. (3) only', 'B. (1) and (2) only', 'C. (2) and (3) only', 'D. (1), (2) and (3)'],
+    mistake: '你在卷面上其实已经给 (2) 打了 ×，但对 (1) 打了 ✓，最后还涂成了全选 D！两处基础扫盲：① 核裂变经典燃料是 <strong>铀-235（²³⁵U）</strong>，不是 ²³⁸U（而且也可以是钚-239 等其他重核，不一定是铀）；② 引发裂变的是不带电的<strong>慢中子</strong>，不是带正电的质子！',
+    solve: `• <strong>(1) 错误：</strong>可裂变的是 <strong>Uranium-235</strong>（不是 U-238），且裂变并非只能发生在铀核（如 Pu-239 也可）。<br>
+      • <strong>(2) 错误：</strong>由<strong>慢中子（slow neutrons）</strong>轰击引发（质子带正电，会被原子核强静电排斥）。<br>
+      • <strong>(3) 正确：</strong>核裂变（fission）的本质就是重核分裂成两个或多个<strong>更轻的子核（lighter nuclei）</strong>。<br>
+      故选 <strong>A</strong>！`,
+    tip: '核裂变三要素背死：慢中子（neutron）+ 铀-235（U-235）→ 两个较轻核 + 2~3 个中子 + 巨大能量！'
+  }
+];
+
+// ===================== PAPER 2 WRONG MC DATA =====================
+const PAPER2_B_WRONG = [
+  {
+    id: 'p2-21', num: 'Sec B · 2.1', cat: 'atomic', tag: '卢瑟福 α 粒子散射',
+    student: 'B', correct: 'D',
+    en: 'An α particle approaches a gold atom horizontally (below the nucleus). Which paths (i, ii, iii or iv) is/are possible?',
+    zh: 'α 粒子从金原子核下方水平靠近，图中 (i)(ii)(iii)(iv) 哪几条轨迹是可能的？',
+    options: ['A. (i) only', 'B. (iv) only', 'C. (i) and (ii) only', 'D. (iii) and (iv) only'],
+    svg: SVGS.p2_21,
+    mistake: '你选了 <strong>B ((iv) only)</strong>，只看中了偏转大的向下路径，漏掉了同样合理的<strong>小角度向下偏转路径 (iii)</strong>！',
+    solve: `α 粒子（+2e）和金原子核（+79e）都带正电，互相<strong>排斥</strong>！<br>
+      • α 粒子从核的<strong>下方</strong>飞来，斥力必把它往<strong>下方</strong>推开！<br>
+      • 路径 (i) 和 (ii) 均向<strong>上方</strong>弯曲（朝向或绕过核上方），违背斥力方向，绝对不可能！<br>
+      • 路径 (iii)（高速 α 粒子小偏转）和 (iv)（低速 α 粒子大偏转）都是向下偏离原子核的双曲线，<strong>两条都可能</strong>！故选 <strong>D</strong>！`,
+    tip: '判断 α 散射轨迹只需看一件事：永远远离原子核一侧弯曲！（在核下方入射 → 必向下弯；在核上方入射 → 必向上弯）。'
+  },
+  {
+    id: 'p2-22', num: 'Sec B · 2.2', cat: 'atomic', tag: '氢原子发射光谱（莱曼系）',
+    student: 'A', correct: 'C',
+    en: 'Emission lines of hydrogen spectrum for transitions to ground state (n = 1), E₁ = −13.6 eV. (1) Lines are in UV region. (2) Line X (at convergence end) has highest frequency. (3) Some lines also appear in other spectral series.',
+    zh: '氢原子向基态 (n=1) 跃迁产生的发射光谱（莱曼系）。判断 (1) 在紫外区 (2) 谱线 X 频率最高 (3) 部分谱线也出现在其他线系。',
+    options: ['A. (1) only', 'B. (3) only', 'C. (1) and (2) only', 'D. (1), (2) and (3)'],
+    mistake: '你在卷面上其实已标出了 <code>from infinity to 1</code> 且给 (2) 打了 ✓，但最终选了 A ((1) only)！',
+    solve: `• <strong>(1) 正确：</strong>跃迁到 n = 1（Lyman 莱曼系），最小光子能量为 E₂ − E₁ = 10.2 eV（λ ≈ 122 nm），全部落在<strong>紫外光 (UV)</strong> 区域。<br>
+      • <strong>(2) 正确：</strong>谱线越密越靠拢的极限端对应 n = ∞ → 1（能量差最大 = 13.6 eV），因此 X 的<strong>频率最高、波长最短</strong>！<br>
+      • <strong>(3) 错误：</strong>莱曼系能量范围是 10.2 ~ 13.6 eV，而巴耳末系（n→2）最大能量仅 3.4 eV，<strong>各线系能量区间完全不重叠</strong>，绝无相同谱线！<br>
+      故选 <strong>C</strong>！`,
+    tip: '氢原子三大线系必背：到 n=1 是紫外 (UV)；到 n=2 是可见光 (Visible)；到 n=3 是红外 (IR)，彼此永不重叠！'
+  },
+  {
+    id: 'p2-23', num: 'Sec B · 2.3', cat: 'atomic', tag: '玻尔模型 · 轨道半径比',
+    student: 'A', correct: 'B',
+    en: 'According to Bohr’s model, what is the ratio of the radius of the electron’s orbit in the SECOND excited state to that in the THIRD excited state in a hydrogen atom?',
+    zh: '根据玻尔模型，氢原子中“第二激发态”与“第三激发态”电子轨道半径之比是多少？',
+    options: ['A. 4 : 9', 'B. 9 : 16', 'C. 16 : 25', 'D. 1 : √2'],
+    mistake: '你选了 <strong>A (4:9)</strong>，直接算了 2² : 3²！踩进了 HKDSE 原子物理第一大文字坑：<strong>“第 k 激发态”的主量子数是 n = k + 1</strong>！（看你卷面订正已经写出了 2+1=3 和 3+1=4，太棒了，务必刻进 DNA！）',
+    solve: `• 基态 (ground state)：n = 1<br>
+      • 第一激发态 (1st excited state)：n = 2<br>
+      • <strong>第二激发态 (2nd excited state)：n = 3</strong><br>
+      • <strong>第三激发态 (3rd excited state)：n = 4</strong><br>
+      由玻尔轨道半径公式 <span class="math">r</span><sub>n</sub> ∝ <span class="math">n</span>²：
+      <div class="formula-block"><span class="frac"><span>r<sub>3</sub></span><span>r<sub>4</sub></span></span> = <span class="frac"><span>3²</span><span>4²</span></span> = <strong>9 : 16</strong></div>
+      故选 <strong>B</strong>！`,
+    tip: '看到英文 "excited state" 立刻拿笔在旁边写 "+1"！2nd excited = n=3，3rd excited = n=4！'
+  },
+  {
+    id: 'p2-25', num: 'Sec B · 2.5', cat: 'atomic', tag: '氢原子能级跃迁吸收光子',
+    student: 'A', correct: 'C',
+    en: 'A hydrogen atom absorbs a photon of energy 0.266 eV. Which shows the possible excitation? A: 3rd→4th excited; B: 4th→5th excited; C: 4th→6th excited; D: 5th→7th excited.',
+    zh: '氢原子吸收一个 0.266 eV 的光子，可能发生哪项激发跃迁？',
+    options: ['A. 3rd → 4th excited (n=4→5)', 'B. 4th → 5th excited (n=5→6)', 'C. 4th → 6th excited (n=5→7)', 'D. 5th → 7th excited (n=6→8)'],
+    mistake: '又一次栽在 <strong>excited state = n + 1</strong>！先把四个选项全部翻译成 n 值再算差值，一算就准！',
+    solve: `使用氢原子能级公式 <span class="math">E</span><sub>n</sub> = −13.6 / <span class="math">n</span>² (eV)，把每个选项都先 <strong>+1 换算成 n</strong>：<br>
+      • A (n=4 → 5)：ΔE = 13.6 × (1/16 − 1/25) = 0.306 eV ❌<br>
+      • B (n=5 → 6)：ΔE = 13.6 × (1/25 − 1/36) = 0.166 eV ❌<br>
+      • <strong>C (n=5 → 7)：ΔE = 13.6 × (1/25 − 1/49) = 13.6 × 0.01959 = 0.266 eV ✅</strong><br>
+      • D (n=6 → 8)：ΔE = 13.6 × (1/36 − 1/64) = 0.165 eV ❌<br>
+      故选 <strong>C</strong>！`,
+    tip: '记住这一组套路：只要考到 2.3 和 2.5，考官就是专抓忘记 +1 的同学！先写 n 值再按计算器！'
+  },
+  {
+    id: 'p2-26', num: 'Sec B · 2.6', cat: 'atomic', tag: '德布罗意波长计算',
+    student: 'B', correct: 'C',
+    en: 'Calculate the de Broglie wavelength of an electron with kinetic energy 120 eV.',
+    zh: '求动能为 120 eV 的电子的德布罗意波长。',
+    options: ['A. 0.58 × 10⁻¹⁰ m', 'B. 0.97 × 10⁻¹⁰ m', 'C. 1.12 × 10⁻¹⁰ m', 'D. 1.42 × 10⁻¹⁰ m'],
+    mistake: '看你的卷面草稿，你把公式 <code>λ = h/p</code> 和 <code>p = √(2mE_k)</code> 都写对了！错因很可能是<strong>忘了把 120 eV 乘以 1.6×10⁻¹⁹ 换成焦耳 J</strong>，或者开根号按错计算器！',
+    solve: `1. 先将动能换成国际单位焦耳（J）：<br>
+      <span class="math">E</span><sub>k</sub> = 120 eV = 120 × 1.6 × 10⁻¹⁹ J = 1.92 × 10⁻¹⁷ J<br>
+      2. 代入电子质量 <span class="math">m</span><sub>e</sub> = 9.11 × 10⁻³¹ kg 和普朗克常数 <span class="math">h</span> = 6.63 × 10⁻³⁴ J s：
+      <div class="formula-block">λ = <span class="frac"><span>h</span><span>√(2 m<sub>e</sub> E<sub>k</sub>)</span></span> = <span class="frac"><span>6.63 × 10⁻³⁴</span><span>√(2 × 9.11×10⁻³¹ × 1.92×10⁻¹⁷)</span></span> = <span class="frac"><span>6.63 × 10⁻³⁴</span><span>5.91 × 10⁻²⁴</span></span> = <strong>1.12 × 10⁻¹⁰ m</strong></div>
+      故选 <strong>C</strong>！`,
+    tip: '考场速算校验口诀（仅限电子）：λ ≈ 12.3 / √V（单位 Å = 10⁻¹⁰ m）！这里 V = 120 V ⇒ 12.3 / √120 = 12.3 / 10.95 = 1.12 Å，2 秒验算！'
+  }
+];
+
+const PAPER2_C_WRONG = [
+  {
+    id: 'p2-37', num: 'Sec C · 3.7', cat: 'energy', tag: '电动车 · 再生制动电路模型',
+    student: 'B', correct: 'A',
+    en: 'Which of the following circuits is a model of a regenerative braking system?',
+    zh: '以下哪个电路是再生制动系统（Regenerative Braking）的正确模型？',
+    options: ['A. 单刀双掷开关接在马达 M 上（可在电池与灯泡间切换）', 'B. 单刀双掷开关接在灯泡上', 'C. 只有马达和电池（无负载灯）', 'D. 三者一直并联无开关'],
+    svg: SVGS.p2_37,
+    mistake: '你选了 <strong>B</strong>，没看清双掷开关的“公共端（动触点）”接在谁身上！B 图开关接在<strong>灯泡</strong>上，电池根本连不上马达 M，车都发动不了！',
+    solve: `再生制动模型必须能通过单刀双掷开关完成<strong>两种工作模式切换</strong>：<br>
+      1. <strong>行驶模式：</strong>电池 → 接通 → 马达 M（电能变机械能驱动车轮）。<br>
+      2. <strong>刹车模式：</strong>切断电池，马达 M → 接通 → 灯泡（马达变发电机，把动能变电能点亮灯泡回收能量）。<br>
+      因此，单刀双掷开关的公共端必须接在 <strong>马达 M</strong> 上，分别切换到“电池”和“灯泡”两端，只有 <strong>A</strong> 正确！`,
+    tip: '看再生制动电路图，只盯住一件事：“谁既要连电池、又要连灯泡？”——是马达 M！所以开关刀片必须连着 M！'
+  },
+  {
+    id: 'p2-38', num: 'Sec C · 3.8', cat: 'energy', tag: '太阳能板 · 有效接收功率（空题）',
+    student: '未填涂', correct: 'A',
+    en: 'Solar panels A (15 m², 50° to ground) and B (30 m², 30° to ground). Sunlight is normal to ground (1000 W m⁻²). Assume 5% efficiency. Find total electrical power output.',
+    zh: '太阳能板 A（15 m²，倾角 50°）和 B（30 m²，倾角 30°），阳光垂直地面照射（1000 W m⁻²），转换效率 5%，求总输出电功率。',
+    options: ['A. 1.78 kW', 'B. 15.2 kW', 'C. 26.8 kW', 'D. 35.6 kW'],
+    svg: SVGS.p2_38,
+    mistake: '你在图上标了一堆角度（50°、30°、60°）后卡住了没涂答案！其实只要抓住<strong>“水平投影面积 = A cosθ”</strong>，两行算式直接秒杀！',
+    solve: `阳光<strong>垂直于地面</strong>照下来，倾斜角为 θ 的面板截获阳光的有效投影面积就是 <strong>A cosθ</strong>：<br>
+      • 板 A 接收到的太阳光功率 = 1000 × (15 cos50°) = 9642 W<br>
+      • 板 B 接收到的太阳光功率 = 1000 × (30 cos30°) = 25981 W<br>
+      • 两板总共接收的光功率 = 9642 + 25981 = 35 623 W = 35.62 kW（注意 D 是没乘效率的陷阱！）<br>
+      • 乘以 <strong>5% 转换效率</strong>：
+      <div class="formula-block">P<sub>out</sub> = 35.62 kW × 5% = <strong>1.78 kW</strong></div>
+      故选 <strong>A</strong>！`,
+    tip: '记死：阳光垂直地面时，面板与地面夹角为 θ，有效受光面积一定是 A cosθ（平放 θ=0° 时 cos0°=1 最大，竖放 θ=90° 时 cos90°=0 最小）！'
+  }
+];
+
+// ===================== FULL ANSWER MATRIX DATA =====================
+const P1_FULL = [
+  {n:1, s:'D', k:'D', ok:true, t:'热学 比热容'},
+  {n:2, s:'C', k:'C', ok:true, t:'理想气体'},
+  {n:3, s:'D', k:'D', ok:true, t:'热学 升温'},
+  {n:4, s:'C', k:'A', ok:false, id:'q4', t:'向心力'},
+  {n:5, s:'B', k:'C', ok:false, id:'q5', t:'斜面减速'},
+  {n:6, s:'D', k:'A', ok:false, id:'q6', t:'单位量纲'},
+  {n:7, s:'A', k:'B', ok:false, id:'q7', t:'矢量减法'},
+  {n:8, s:'B', k:'D', ok:false, id:'q8', t:'F-t转v-t'},
+  {n:9, s:'A', k:'A', ok:true, t:'力矩平衡'},
+  {n:10, s:'D', k:'D', ok:true, t:'三力平衡'},
+  {n:11, s:'C', k:'C', ok:true, t:'整体受力'},
+  {n:12, s:'A', k:'B', ok:false, id:'q12', t:'张力零功'},
+  {n:13, s:'B', k:'A', ok:false, id:'q13', t:'向心加速'},
+  {n:14, s:'空', k:'A', ok:false, id:'q14', t:'万有引力'},
+  {n:15, s:'A', k:'B', ok:false, id:'q15', t:'折射TIR'},
+  {n:16, s:'A', k:'A', ok:true, t:'纵波'},
+  {n:17, s:'C', k:'B', ok:false, id:'q17', t:'CRO周期'},
+  {n:18, s:'D', k:'D', ok:true, t:'驻波'},
+  {n:19, s:'D', k:'D', ok:true, t:'视深/临界角'},
+  {n:20, s:'C', k:'C', ok:true, bonus:true, t:'棱镜TIR(+1)'},
+  {n:21, s:'A', k:'A', ok:true, t:'双缝干涉'},
+  {n:22, s:'B', k:'B', ok:true, t:'光栅级数'},
+  {n:23, s:'B', k:'A', ok:false, id:'q23', t:'电场零点'},
+  {n:24, s:'B', k:'B', ok:true, t:'串并联功率'},
+  {n:25, s:'C', k:'B', ok:false, id:'q25', t:'非理想表'},
+  {n:26, s:'C', k:'A', ok:false, id:'q26', t:'电热器挡位'},
+  {n:27, s:'A', k:'A', ok:true, t:'导线磁场'},
+  {n:28, s:'B', k:'A', ok:false, id:'q28', t:'平行电流'},
+  {n:29, s:'C', k:'B', ok:false, id:'q29', t:'磁场下落'},
+  {n:30, s:'A', k:'A', ok:true, t:'变压器效率'},
+  {n:31, s:'D', k:'D', ok:true, t:'辐射射程'},
+  {n:32, s:'A', k:'B', ok:false, id:'q32', t:'核衰变'},
+  {n:33, s:'D', k:'A', ok:false, id:'q33', t:'核裂变'}
+];
+
+const P2_B_FULL = [
+  {n:'2.1', s:'B', k:'D', ok:false, id:'p2-21', t:'α散射'},
+  {n:'2.2', s:'A', k:'C', ok:false, id:'p2-22', t:'莱曼系'},
+  {n:'2.3', s:'A', k:'B', ok:false, id:'p2-23', t:'轨道半径'},
+  {n:'2.4', s:'D', k:'D', ok:true, t:'v_max-f图'},
+  {n:'2.5', s:'A', k:'C', ok:false, id:'p2-25', t:'能级跃迁'},
+  {n:'2.6', s:'B', k:'C', ok:false, id:'p2-26', t:'德布罗意'},
+  {n:'2.7', s:'B', k:'B', ok:true, t:'瑞利判据'},
+  {n:'2.8', s:'D', k:'D', ok:true, t:'纳米材料'},
+  {n:'Q.2', s:'3/10', k:'10/10', ok:false, id:'p2-q2', t:'光电大题'}
+];
+
+const P2_C_FULL = [
+  {n:'3.1', s:'C', k:'C', ok:true, t:'灯具原理'},
+  {n:'3.2', s:'D', k:'D', ok:true, t:'照度计算'},
+  {n:'3.3', s:'A', k:'A', ok:true, t:'电磁炉效率'},
+  {n:'3.4', s:'D', k:'D', ok:true, t:'空调COP'},
+  {n:'3.5', s:'C', k:'C', ok:true, t:'墙体U值'},
+  {n:'3.6', s:'B', k:'B', ok:true, t:'电车续航'},
+  {n:'3.7', s:'B', k:'A', ok:false, id:'p2-37', t:'再生制动'},
+  {n:'3.8', s:'空', k:'A', ok:false, id:'p2-38', t:'太阳能板'},
+  {n:'Q.3', s:'6/10', k:'10/10', ok:false, id:'p2-q3', t:'建筑OTTV'}
+];
+
+const TOPIC_STATS = [
+  {name: '热学与理想气体 (Q1–Q3)', got: 3, total: 3, color: '#059669'},
+  {name: '静力学与力矩平衡 (Q9–Q11)', got: 3, total: 3, color: '#059669'},
+  {name: '波动与光学 (Q15–Q22)', got: 6, total: 8, color: '#2563eb'},
+  {name: '选修 C：能源与使用 (MC + Q.3)', got: 12, total: 18, color: '#2563eb'},
+  {name: '电磁学 (Q23–Q30)', got: 3, total: 8, color: '#d97706'},
+  {name: '放射与核物理 (Q31–Q33)', got: 1, total: 3, color: '#d97706'},
+  {name: '选修 B：原子世界 (MC + Q.2)', got: 6, total: 18, color: '#dc2626'},
+  {name: '运动学、动力学、功与圆周 (Q4–8, 12–14)', got: 0, total: 8, color: '#dc2626'}
+];
+
+// ===================== RENDERING & INTERACTIVITY =====================
+const STORAGE_KEY = 'sunny_f6phy_mastered_v1';
+let masteredSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+const ALL_QIDS = [...PAPER1A_WRONG.map(q=>q.id), ...PAPER2_B_WRONG.map(q=>q.id), 'p2-q2', ...PAPER2_C_WRONG.map(q=>q.id), 'p2-q3'];
+
+function saveMastered() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredSet]));
+  updateProgressUI();
+}
+
+function updateProgressUI() {
+  const count = ALL_QIDS.filter(id => masteredSet.has(id)).length;
+  const total = ALL_QIDS.length;
+  document.getElementById('progressText').textContent = `${count} / ${total} 已掌握`;
+  document.getElementById('progressBar').style.width = `${Math.round(count / total * 100)}%`;
+  document.querySelectorAll('.q-card[data-qid]').forEach(card => {
+    const id = card.getAttribute('data-qid');
+    const isDone = masteredSet.has(id);
+    card.classList.toggle('mastered', isDone);
+    const btn = card.querySelector('.master-btn');
+    if (btn) {
+      btn.classList.toggle('done', isDone);
+      btn.textContent = isDone ? '✓ 已掌握' : '☐ 标记已懂';
+    }
+  });
+}
+
+function toggleMaster(id) {
+  if (masteredSet.has(id)) masteredSet.delete(id);
+  else masteredSet.add(id);
+  saveMastered();
+  applyP1Filter();
+}
+
+function renderMcCard(q) {
+  const optsHtml = q.options.map((opt, idx) => {
+    const letter = ['A','B','C','D'][idx];
+    let cls = 'q-opt';
+    if (letter === q.correct) cls += ' is-correct';
+    else if (letter === q.student) cls += ' is-student-wrong';
+    return `<div class="${cls}">${opt}</div>`;
+  }).join('');
+
+  return `
+  <article class="q-card" id="${q.id}" data-qid="${q.id}" data-cat="${q.cat}">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">${q.num}</span>
+        <span class="q-tag">${q.tag}</span>
+      </div>
+      <div class="ans-badges">
+        <span class="ans-wrong">你的选择：${q.student} ❌</span>
+        <span class="ans-right">正确答案：${q.correct} ✅</span>
+        <button class="master-btn" onclick="toggleMaster('${q.id}')">☐ 标记已懂</button>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="q-prompt">
+        <div class="en">${q.en}</div>
+        <div class="zh">中文题意：${q.zh}</div>
+        <div class="q-options">${optsHtml}</div>
+      </div>
+      ${q.svg ? `<div class="svg-stage">${q.svg}</div>` : ''}
+      <div class="reveal-bar">
+        <button class="reveal-btn" onclick="revealCard(this)">👁️ 点击核对答案与解析</button>
+      </div>
+      <div class="explain-wrap">
+        <div class="box-mistake"><strong>🔍 错因剖析：</strong>${q.mistake}</div>
+        <div class="box-solve"><strong class="hdr">✅ 保姆级分步解析：</strong>${q.solve}</div>
+        <div class="box-tip"><strong>💡 秒杀口诀 / 防坑提醒：</strong>${q.tip}</div>
+      </div>
+    </div>
+  </article>`;
+}
+
+function revealCard(btn) {
+  const card = btn.closest('.q-card');
+  const wrap = card.querySelector('.explain-wrap');
+  const isRevealed = wrap.classList.toggle('revealed');
+  card.querySelectorAll('.is-correct, .ans-right').forEach(el => el.classList.toggle('revealed-opt', isRevealed));
+  btn.textContent = isRevealed ? '🙈 再次遮罩本题' : '👁️ 点击核对答案与解析';
+}
+
+function checkMini(btn, isRight, msg) {
+  const fb = btn.closest('.mini-check').querySelector('.mini-feedback');
+  fb.textContent = msg;
+  fb.style.color = isRight ? '#059669' : '#dc2626';
+}
+
+function renderTopicBars() {
+  document.getElementById('topicBars').innerHTML = TOPIC_STATS.map(t => {
+    const pct = Math.round(t.got / t.total * 100);
+    return `
+    <div class="topic-row">
+      <div class="topic-head">
+        <span>${t.name}</span>
+        <span style="color:${t.color}">${t.got} / ${t.total} (${pct}%)</span>
+      </div>
+      <div class="bar-track"><div class="bar-val" style="width:${pct}%;background:${t.color}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function renderMatrix(containerId, list) {
+  document.getElementById(containerId).innerHTML = list.map(item => {
+    const cls = item.bonus ? 'matrix-cell bonus' : (item.ok ? 'matrix-cell ok' : 'matrix-cell err');
+    const click = item.id ? `onclick="jumpToQ('${item.id}')"` : '';
+    const status = item.bonus ? '🔵 +1' : (item.ok ? '✅' : '❌ 点看');
+    return `
+    <div class="${cls}" ${click}>
+      <div class="top"><span>${item.n}</span><span>${status}</span></div>
+      <div style="font-size:11.5px;color:#334155;">你:${item.s} ｜ 正:<strong>${item.k}</strong></div>
+      <div style="font-size:11px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.t}</div>
+    </div>`;
+  }).join('');
+}
+
+// Tab switching
+function switchTab(tabName) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function jumpToQ(qid) {
+  const isP2 = qid.startsWith('p2-');
+  switchTab(isP2 ? 'paper2' : 'paper1a');
+  if (!isP2) {
+    currentP1Filter = 'all';
+    document.querySelectorAll('#p1Filters .filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+    applyP1Filter();
+  }
+  setTimeout(() => {
+    const el = document.getElementById(qid);
+    if (el) {
+      el.scrollIntoView({behavior: 'smooth', block: 'start'});
+      el.style.boxShadow = '0 0 0 4px rgba(37, 99, 235, 0.35)';
+      setTimeout(() => el.style.boxShadow = '', 1600);
+    }
+  }, 120);
+}
+
+// Filter Paper 1A
+let currentP1Filter = 'all';
+function applyP1Filter() {
+  document.querySelectorAll('#paper1aContainer .q-card').forEach(card => {
+    const cat = card.dataset.cat;
+    const id = card.dataset.qid;
+    let show = true;
+    if (currentP1Filter === 'unmastered') show = !masteredSet.has(id);
+    else if (currentP1Filter !== 'all') show = (cat === currentP1Filter);
+    card.style.display = show ? 'block' : 'none';
+  });
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+  renderTopicBars();
+  document.getElementById('paper1aContainer').innerHTML = PAPER1A_WRONG.map(renderMcCard).join('');
+  document.getElementById('paper2SecBContainer').innerHTML = PAPER2_B_WRONG.map(renderMcCard).join('');
+  document.getElementById('paper2SecCContainer').innerHTML = PAPER2_C_WRONG.map(renderMcCard).join('');
+  renderMatrix('p1Matrix', P1_FULL);
+  renderMatrix('p2BMatrix', P2_B_FULL);
+  renderMatrix('p2CMatrix', P2_C_FULL);
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  document.querySelectorAll('#p1Filters .filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentP1Filter = btn.dataset.filter;
+      document.querySelectorAll('#p1Filters .filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      applyP1Filter();
+    });
+  });
+
+  const qBtn = document.getElementById('quizModeBtn');
+  qBtn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('quiz-mode');
+    qBtn.classList.toggle('on', on);
+    qBtn.textContent = on ? '🧠 遮罩重做模式：开' : '🧠 遮罩重做模式：关';
+    if (!on) {
+      document.querySelectorAll('.explain-wrap').forEach(w => w.classList.remove('revealed'));
+      document.querySelectorAll('.revealed-opt').forEach(el => el.classList.remove('revealed-opt'));
+      document.querySelectorAll('.reveal-btn').forEach(b => b.textContent = '👁️ 点击核对答案与解析');
+    }
+  });
+
+  updateProgressUI();
+});
+</script>
+</body>
+</html>
